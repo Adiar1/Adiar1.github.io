@@ -1,113 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="What the Clan Info Discord bot stores, why, who it is shared with, and how to have it deleted.">
-<title>Privacy Policy · Clan Info</title>
-<meta name="theme-color" content="#1E133E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="guide.css">
-<link rel="stylesheet" href="legal.css">
+<title>Clan Info has moved to claninfo.app</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://claninfo.app/Clan-Info/privacy.html">
+<meta http-equiv="refresh" content="0; url=https://claninfo.app/Clan-Info/privacy.html">
+<script>location.replace("https://claninfo.app/Clan-Info/privacy.html" + location.search + location.hash);</script>
 </head>
 <body>
-<nav class="bar" aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/logo-192.png" alt="" width="34" height="34">Clan Info</a>
-    <ul>
-      <li><a href="./">Commands</a></li>
-      <li><a href="../#pricing">Pricing</a></li>
-      <li><a href="https://discord.gg/2QXyQxgRCU">Support</a></li>
-    </ul>
-    <a class="btn btn-sm" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286">Add to Discord</a>
-  </div>
-</nav>
-<header class="page-head">
-  <div class="wrap">
-    <h1>Privacy Policy</h1>
-    <p>Effective December 1, 2026</p>
-  </div>
-</header>
-<div class="scroll">
-<div class="roll roll-top" aria-hidden="true"><div class="tube"></div></div>
-<div class="paper">
-<main class="legal">
-
-  <p>Clan Info is a Discord bot for Clash Royale clans. This policy explains what it stores, why, who it shares data with, and how to have your data removed. It applies to the bot and to this website.</p>
-
-  <h2>What the bot stores</h2>
-  <ul>
-    <li><strong>Account links.</strong> When you (or a clan leader) link a Clash Royale account with <code>/link</code> or the Link button, the bot stores your Discord user ID with the player tags you linked, and a DeckAI ID if you add one.</li>
-    <li><strong>Server settings.</strong> What leaders set up in a server: the server's ID, chosen role and channel IDs, clan tags and nicknames, the clan family, reminder times, recruiting settings, rank requirements and onboarding settings. Recruiting managers are stored by Discord user ID.</li>
-    <li><strong>Time off.</strong> When a leader marks a player as away with <code>/timeoff</code>: the server's ID, the player tag, the first and last day away, an optional reason, and the Discord user ID of the leader who set it.</li>
-    <li><strong>War records.</strong> For clans a server tracks, the bot records each player's in-game name, player tag, war fame and decks used per war day. This comes from the public Clash Royale API.</li>
-    <li><strong>Premium.</strong> For servers with a subscription: the server ID, the Stripe customer and subscription IDs, the subscription's status and renewal date, and the Discord user ID of whoever started the subscription. Card and bank details go straight to Stripe; the bot never sees or stores them.</li>
-  </ul>
-  <p>The bot does not read the content of messages in your server. It sees only the slash commands, buttons and menus people use with it, and the server's member list (user IDs, roles and nicknames). It uses the member list to give and update roles and nicknames for linked members (onboarding and nickname syncing), and to show only people who are still in the server in its results. Discord sends the member list to the bot while it runs; the bot holds it in memory and never saves it.</p>
-
-  <h2>Why</h2>
-  <p>Only to provide the bot's features: showing war stats, linking members to their accounts, sending reminders and reports, keeping roles and nicknames matching the game, recruiting, and Premium billing. The data is not sold, used for advertising, or used to build profiles.</p>
-
-  <h2>Who it's shared with</h2>
-  <ul>
-    <li><strong>Supercell's Clash Royale API</strong> receives the player and clan tags the bot looks up.</li>
-    <li><strong>DeckAI</strong> receives the player or clan details needed when someone uses <code>/spy</code>.</li>
-    <li><strong>Stripe</strong> handles Premium payments under its own <a href="https://stripe.com/privacy">privacy policy</a>.</li>
-    <li><strong>Akamai (Linode)</strong> hosts the server the bot runs on.</li>
-    <li><strong>Discord</strong> delivers everything the bot posts, under Discord's own policies.</li>
-  </ul>
-  <p>Data is not shared with anyone else unless the law requires it.</p>
-
-  <h2>How long it's kept</h2>
-  <ul>
-    <li>Account links stay until you remove them.</li>
-    <li>Server settings stay until leaders change or remove them, or until a deletion request.</li>
-    <li>Time off is deleted about 120 days after it ends.</li>
-    <li>War records are kept so leaders can review past wars.</li>
-    <li>Premium records are kept for as long as needed for billing and accounting.</li>
-    <li>Nightly backups of the database are kept for 14 days, and a copy is sent privately to the developer so data survives a server failure.</li>
-    <li>Error logs on the server may include server, channel or user IDs and are rotated automatically.</li>
-  </ul>
-
-  <h2>Your choices</h2>
-  <ul>
-    <li>Remove your linked accounts at any time with the Remove button in <code>/link</code>.</li>
-    <li>Server leaders can remove the bot's settings through the bot's commands, and removing the bot stops all collection for that server.</li>
-    <li>To have everything about you or your server deleted, including war records, message the developer on Discord at <code>@adiar.</code> It will be removed within 30 days. Copies in backups age out within 14 days after that.</li>
-  </ul>
-
-  <h2>Children</h2>
-  <p>The bot is for Discord users, who must meet Discord's minimum age. It is not meant for anyone below that age.</p>
-
-  <h2>Security</h2>
-  <p>Data is stored on a private server reached only over encrypted connections, with access limited to the developer.</p>
-
-  <h2>Changes</h2>
-  <p>If this policy changes, the new version will be posted here with a new effective date.</p>
-
-  <h2>Contact</h2>
-  <p>Questions or requests: ask in the <a href="https://discord.gg/2QXyQxgRCU">support server</a>, or message <code>@adiar.</code> on Discord.</p>
-
-</main>
-</div>
-<div class="roll roll-bottom" aria-hidden="true"><div class="tube"></div></div>
-</div>
-<footer class="foot">
-  <div class="wrap"><div class="inner">
-    <div class="links">
-      <a href="../">Home</a>
-      <a href="./">Command guide</a>
-      <a href="terms.html">Terms of Service</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="https://discord.gg/2QXyQxgRCU">Support server</a>
-    </div>
-    <p>Clan Info is not affiliated with, endorsed, sponsored, or specifically approved by Supercell, and Supercell is not responsible for it. See Supercell's <a href="https://supercell.com/en/fan-content-policy/">Fan Content Policy</a>.</p>
-  </div></div>
-</footer>
-<script src="../assets/site.js" defer></script>
+<p>Clan Info has moved to <a href="https://claninfo.app/Clan-Info/privacy.html">claninfo.app/Clan-Info/privacy.html</a>.</p>
 </body>
 </html>

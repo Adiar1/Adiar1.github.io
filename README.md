@@ -1,10 +1,6 @@
-# Clan Info website
+# adiar1.github.io
 
-The public pages for the [Clan Info](https://claninfo.app/Clan-Info/) Discord bot,
-served by GitHub Pages:
-
-- `Clan-Info/index.html`: the command guide, <https://claninfo.app/Clan-Info/>
-- `Clan-Info/terms.html`: Terms of Service
-- `Clan-Info/privacy.html`: Privacy Policy
-
-- `index.html`: the landing page, <https://claninfo.app/>
+The Clan Info website moved to <https://claninfo.app> (repository
+[Adiar1/claninfo.app](https://github.com/Adiar1/claninfo.app)). The pages here
+only forward the old addresses there, so links to `adiar1.github.io` keep
+working.
