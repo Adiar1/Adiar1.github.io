@@ -16,197 +16,119 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
-<style>
-  /* ---------- hero ---------- */
-  header.hero { padding: 132px 0 96px; background: linear-gradient(180deg, var(--indigo) 0%, var(--indigo-deep) 100%); }
-  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-  h1 { font-size: clamp(2.6rem, 5.4vw, 4.2rem); line-height: 1.02; margin: 0 0 22px; }
-  .lede { font-size: 1.2rem; color: var(--muted); max-width: 30em; margin: 0 0 32px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 14px; }
-  .price-note { margin-top: 22px; color: var(--muted); font-size: .98rem; }
-  .price-note b { color: var(--parchment); }
-  .hero-shot img { border-radius: 14px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.06); }
-  .hero-shot figcaption { margin-top: 12px; font-size: .85rem; color: var(--muted); }
-
-  /* ---------- ledger strip (real numbers) ---------- */
-  .ledger { margin-top: -44px; position: relative; }
-  .ledger-card { background: var(--parchment); color: var(--indigo); border-radius: 16px; padding: 24px 32px; display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 28px; align-items: center; box-shadow: 0 6px 0 var(--olive-dark); border: 2px solid var(--olive); }
-  .ledger-card .source { font-size: .9rem; color: #57543A; max-width: 15em; line-height: 1.4; }
-  .ledger-card .source strong { display: block; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.2rem; color: var(--indigo); }
-  .stat { border-left: 2px dashed rgba(30,19,62,.2); padding-left: 24px; }
-  .stat .num { font-family: "Lilita One", sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1; }
-  .stat .lbl { font-size: .92rem; color: #57543A; font-weight: 700; margin-top: 6px; }
-
-  /* ---------- tour ---------- */
-  section { padding: 110px 0; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-bottom: 120px; }
-  .row:last-child { margin-bottom: 0; }
-  .row.flip .shot { order: 2; }
-  .row h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.1; margin: 0 0 14px; }
-  .row p { color: var(--muted); font-size: 1.08rem; margin: 0 0 16px; }
-  .row ul { margin: 0; padding-left: 20px; color: var(--text); }
-  .row li { margin: 6px 0; }
-  .row li::marker { color: var(--olive); }
-  .cmd { display: inline-block; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .9rem; color: var(--parchment); background: var(--indigo-raised); border: 1px solid var(--line); padding: 3px 9px; border-radius: 7px; margin-bottom: 14px; }
-  .shot { margin: 0; justify-self: center; width: 100%; max-width: 520px; }
-  .shot img { border-radius: 14px; background: #313338; box-shadow: 0 40px 80px -30px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.06); }
-  .shot figcaption { margin-top: 12px; font-size: .85rem; color: var(--muted); }
-
-  /* ---------- the rest ---------- */
-  .alt { background: var(--indigo); }
-  .scroll-list { max-width: 900px; margin: 0 auto; background: var(--parchment-light); color: var(--indigo); border-radius: 10px; padding: 48px 56px; border: 2px solid var(--olive); position: relative; }
-  .scroll-list::before, .scroll-list::after { content: ""; position: absolute; left: -12px; right: -12px; height: 30px; border-radius: 15px; background: linear-gradient(180deg, #F7F5DA, #D6D3A8); border: 2px solid var(--olive-dark); }
-  .scroll-list::before { top: -16px; }
-  .scroll-list::after { bottom: -16px; }
-  .scroll-list h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0 0 22px; color: var(--indigo); }
-  .scroll-list dl { margin: 0; display: grid; grid-template-columns: 200px 1fr; gap: 14px 28px; }
-  .scroll-list dt { font-weight: 800; }
-  .scroll-list dd { margin: 0; color: #4A4733; }
-
-  .plans { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; max-width: 900px; }
-  .plan { border-radius: 18px; padding: 32px; border: 2px solid var(--line); background: rgba(42,29,82,.45); display: flex; flex-direction: column; }
-  .plan.premium { background: var(--parchment); color: var(--indigo); border-color: var(--olive); box-shadow: 0 6px 0 var(--olive-dark); }
-  .plan h3 { margin: 0; font-size: 1.6rem; }
-  .plan .price { font-family: "Lilita One", sans-serif; font-size: 3rem; line-height: 1; margin: 12px 0 18px; }
-  .plan .price small { font-family: "Nunito", sans-serif; font-size: 1rem; font-weight: 700; opacity: .7; }
-  .plan .trial { margin: -8px 0 16px; font-weight: 700; opacity: .8; }
-  .plan ul { margin: 0 0 26px; padding-left: 20px; }
-  .plan li { margin: 7px 0; }
-  .plan li::marker { color: var(--olive); }
-  .plan.premium li::marker { color: var(--olive-dark); }
-  .plan .btn { margin-top: auto; }
-  .plan.premium .btn-scroll { background: var(--indigo); color: var(--parchment); box-shadow: 0 4px 0 #0B0618; }
-  .pricing-head { margin-bottom: 40px; }
-  .pricing-head h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0 0 10px; }
-  .pricing-head p { color: var(--muted); margin: 0; }
-
-  .closing { padding: 100px 0 110px; }
-  .closing .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
-  .closing .who { display: flex; align-items: center; gap: 18px; }
-  .closing img { width: 72px; }
-  .closing h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin: 0; }
-  .closing p { margin: 4px 0 0; color: var(--muted); }
-
-  @media (max-width: 920px) {
-    .hero .wrap, .row { grid-template-columns: 1fr; }
-    .row.flip .shot { order: 0; }
-    .ledger-card { grid-template-columns: 1fr 1fr 1fr; }
-    .ledger-card .source { grid-column: 1 / -1; max-width: none; }
-    .stat:first-of-type { border-left: 0; padding-left: 0; }
-    .plans { grid-template-columns: 1fr; }
-    .scroll-list dl { grid-template-columns: 1fr; gap: 4px; }
-    .scroll-list dd { margin-bottom: 12px; }
-  }
-  @media (max-width: 560px) {
-    header.hero { padding: 100px 0 84px; }
-    .ledger-card { grid-template-columns: 1fr; padding: 22px; gap: 16px; }
-    .stat { border-left: 0; padding-left: 0; border-top: 2px dashed rgba(30,19,62,.2); padding-top: 14px; }
-    section { padding: 80px 0; }
-    .row { gap: 36px; margin-bottom: 80px; }
-    .scroll-list { padding: 40px 22px; }
-    .cta .btn { width: 100%; }
-  }
-</style>
+<link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
 
-<nav class="top" id="nav" aria-label="Main">
+<nav class="bar" aria-label="Main">
   <div class="wrap">
-    <a class="brand display" href="./"><img src="assets/logo-192.png" alt="" width="40" height="40">Clan Info</a>
+    <a class="brand" href="./"><img src="assets/logo-192.png" alt="" width="34" height="34">Clan Info</a>
     <ul>
-      <li><a href="#pricing">Pricing</a></li>
       <li><a href="Clan-Info/">Commands</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="https://discord.gg/2QXyQxgRCU">Support</a></li>
     </ul>
-    <a class="btn btn-scroll btn-sm" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286">Add to Discord</a>
+    <a class="btn btn-sm" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286">Add to Discord</a>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
-    <div>
-      <h1 class="display">A Discord bot for running Clash Royale clans</h1>
+    <div class="pitch">
+      <h1><span class="w" style="--i:0"><span>A</span></span> <span class="w" style="--i:1"><span>Discord</span></span> <span class="w" style="--i:2"><span>bot</span></span> <span class="w" style="--i:3"><span>for</span></span> <span class="w" style="--i:4"><span>running</span></span> <span class="keep"><span class="w" style="--i:5"><span>Clash</span></span> <span class="w" style="--i:6"><span>Royale</span></span></span> <span class="w" style="--i:7"><span>clans</span></span></h1>
       <p class="lede">War reports, promotion lists, war-day reminders, recruiting and member roles, for one clan or a whole family of clans.</p>
-      <div class="cta">
-        <a class="btn btn-scroll" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286"><svg width="22" height="22" aria-hidden="true"><use href="#discord"/></svg>Add to Discord</a>
-        <a class="btn btn-line" href="Clan-Info/">Read the commands</a>
+      <div class="actions">
+        <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286"><svg width="20" height="20" aria-hidden="true"><use href="#discord"/></svg>Add to Discord</a>
+        <a href="Clan-Info/">Read the commands</a>
       </div>
-      <p class="price-note">Free to add. Premium is <b>$4.99 a month</b> per server, and the first 7 days are free.</p>
+      <p class="terms">Free to add. Premium is <b>$4.99 a month</b> per server, and the first 7 days are free.</p>
     </div>
-    <figure class="hero-shot">
-      <img src="assets/shot-warreport.png" alt="Clan Info's /warreport for Highlanders: 1st of 5 with 125,025 fame, race standings, 734 of 800 decks used, top performers and unused decks" width="596" height="686">
-      <figcaption>A real <code>/warreport</code>. Discord mentions blurred.</figcaption>
-    </figure>
+    <img class="art" src="assets/logo-art.webp" alt="" width="960" height="1095">
   </div>
 </header>
 
-<div class="ledger">
-  <div class="wrap">
-    <div class="ledger-card">
-      <div class="source"><strong>Highlanders, last week</strong>From that <code>/warreport</code>, season 138, week 4.</div>
-      <div class="stat"><div class="num" data-count="125025">125,025</div><div class="lbl">fame, finished 1st of 5</div></div>
-      <div class="stat"><div class="num" data-count="734" data-suffix=" / 800">734 / 800</div><div class="lbl">war decks used</div></div>
-      <div class="stat"><div class="num" data-count="49">49</div><div class="lbl">members battled</div></div>
-    </div>
-  </div>
-</div>
-
-<main>
-  <section>
-    <div class="wrap">
-      <div class="row flip">
-        <figure class="shot">
-          <img src="assets/shot-warpreview.png" alt="Clan Info's /warpreview for Highlanders: the five clans in this week's race ranked by average placement, plus a roster check" width="596" height="789" loading="lazy">
-        </figure>
-        <div>
-          <span class="cmd">/warpreview</span>
-          <h2 class="display">This week's opponents</h2>
-          <p>On training days, see the four clans you'll race against, ranked by where they've actually placed over their last five races. It ends with a roster check: open slots, who isn't linked to Discord, and who left decks unused last week.</p>
-        </div>
-      </div>
-
-      <div class="row">
-        <figure class="shot">
-          <img src="assets/shot-whotopromote.png" alt="Clan Info's /whotopromote for Highlanders: five members with 48 of 48 decks used, fame per deck and wars fought" width="596" height="769" loading="lazy">
-          <figcaption>Discord mentions blurred.</figcaption>
-        </figure>
-        <div>
-          <span class="cmd">/whotopromote · /whotodemote · /whotokick</span>
-          <h2 class="display">Who's earned a promotion</h2>
-          <p>Write down what each rank takes with <code>/rankrules</code>: every deck used, a weekly fame minimum, a top share of the clan, or any mix. The three commands then list exactly who's earned a rank, who's slipped, and who's below the bar, with the reason for each.</p>
-          <ul>
-            <li>Only war days someone was actually in the family count, so a player who joined on day 3 isn't marked down for days 1 and 2.</li>
-            <li>Players who move between your clans keep their record.</li>
-          </ul>
-        </div>
-      </div>
+<main class="scroll">
+  <div class="roll roll-top" aria-hidden="true"><div class="tube"><svg class="curl" viewBox="0 0 100 100" preserveAspectRatio="none"><circle class="rim" cx="50" cy="50" r="48.5"/><g class="spin"><path class="face" d="M50.0 17.0 L55.1 17.9 L59.9 19.7 L64.3 22.1 L68.2 25.1 L71.5 28.6 L74.1 32.6 L76.0 36.8 L77.3 41.2 L77.8 45.7 L77.5 50.1 L76.6 54.3 L75.1 58.3 L73.0 61.9 L70.4 65.0 L67.4 67.7 L64.1 69.7 L60.6 71.2 L57.0 72.1 L53.4 72.4 L49.8 72.1 L46.4 71.3 L43.3 69.9 L40.5 68.1 L38.1 66.0 L36.2 63.6 L34.7 60.9 L33.6 58.1 L33.1 55.3 L33.0 52.5 L33.4 49.8 L34.1 47.3 L35.3 45.0 L36.7 43.0 L38.4 41.3 L40.3 40.0 L42.3 39.1 L44.3 38.5 L46.4 38.3 L48.3 38.4 L50.2 38.8 L51.8 39.5 L53.3 40.5 L54.5 41.6 L55.4 42.8Z"/><path class="line" d="M76.4 87.7 L69.0 91.2 L61.3 93.3 L53.4 94.0 L45.6 93.3 L38.2 91.3 L31.3 88.0 L25.3 83.6 L20.2 78.2 L16.2 72.1 L13.3 65.6 L11.8 58.7 L11.4 51.8 L12.4 45.0 L14.4 38.6 L17.6 32.7 L21.6 27.7 L26.4 23.4 L31.8 20.2 L37.6 18.0 L43.6 17.0 L49.5 17.0 L55.3 18.0 L60.7 20.0 L65.5 22.9 L69.7 26.6 L73.0 30.8 L75.5 35.5 L77.1 40.5 L77.8 45.5 L77.5 50.5 L76.4 55.2 L74.5 59.6 L71.8 63.4 L68.7 66.7 L65.0 69.2 L61.1 71.1 L57.0 72.1 L52.9 72.4 L48.9 71.9 L45.2 70.8 L41.8 69.0 L38.9 66.8 L36.6 64.1 L34.8 61.1 L33.6 58.0 L33.0 54.8 L33.1 51.7 L33.7 48.7 L34.7 46.0 L36.3 43.6 L38.1 41.6 L40.2 40.1 L42.5 39.0 L44.8 38.4 L47.1 38.3 L49.2 38.6 L51.2 39.2 L52.9 40.2 L54.3 41.4 L55.4 42.8"/></g></svg></div></div>
+  <div class="paper">
+  <section class="showcase" id="features">
+    <header class="showcase-head">
+      <h2>What it does</h2>
+      <p>Real output from the bot, other people's Discord names blurred. <span class="if-hover">Hover over</span><span class="if-touch">Tap</span> a screenshot to read the rest of it.</p>
+    </header>
+    <div class="tiles">
+      <article class="tile">
+        <div class="win" tabindex="0" style="--pan:1.3s"><img src="assets/shot-warreport.webp" alt="Clan Info's /warreport for Highlanders: 1st of 5 with 125,025 fame, race standings, 734 of 800 decks used, top performers and unused decks" width="596" height="690"></div>
+        <p class="cmdname">/warreport</p>
+        <h3>Last week's war on one page</h3>
+        <p>Where the clan placed, the fame its members earned, the full race standings, decks used, top performers and who left decks unused. Ready to share, with a spreadsheet download.</p>
+      </article>
+      <article class="tile">
+        <div class="win" tabindex="0" style="--pan:1.7s"><img src="assets/shot-warpreview.webp" alt="Clan Info's /warpreview for Highlanders: the five clans in this week's race ranked by average placement, plus a roster check" width="596" height="790"></div>
+        <p class="cmdname">/warpreview</p>
+        <h3>This week's opponents</h3>
+        <p>On training days, see the four clans you'll race against, ranked by where they've actually placed over their last five races. It ends with a roster check.</p>
+      </article>
+      <article class="tile">
+        <div class="win" tabindex="0" style="--pan:1.3s"><img src="assets/shot-whotopromote.webp" alt="Clan Info's /whotopromote for Highlanders: five members with 48 of 48 decks used, fame per deck and wars fought" width="596" height="678" loading="lazy"></div>
+        <p class="cmdname">/whotopromote &nbsp;/whotodemote &nbsp;/whotokick</p>
+        <h3>Who's earned a promotion</h3>
+        <p>Write down what each rank takes with <code>/rankrules</code>. The three commands then list who's earned a rank, who's slipped, and who's below the bar, with the reason for each.</p>
+      </article>
+      <article class="tile">
+        <div class="win" tabindex="0" style="--pan:0.8s"><img src="assets/shot-reminder.webp" alt="Clan Info's war-day reminder for Highlanders: 28 decks remaining, then the members with attacks left grouped by how many, Discord names blurred" width="596" height="532" loading="lazy"></div>
+        <p class="cmdname">/reminders</p>
+        <h3>Reminders on war days</h3>
+        <p>At the times you choose on war days, it pings only the members who still have decks left. After each war day, it posts who didn't use all four decks.</p>
+      </article>
+      <article class="tile">
+        <div class="win fits" tabindex="0"><img src="assets/shot-link.webp" alt="Clan Info's Link my account button, and its note that a member linked their account and was given the Highlanders and Co-Leader roles" width="596" height="380" loading="lazy"></div>
+        <p class="cmdname">Link button</p>
+        <h3>Roles that follow the game</h3>
+        <p>New members press a Link button and enter their tag. They get their clan role, rank role and in-game name, and those follow them when they get promoted or switch clans.</p>
+      </article>
+      <article class="tile">
+        <div class="win" tabindex="0" style="--pan:0.5s"><img src="assets/shot-recruiting.webp" alt="Clan Info's /recruiting for a clan family: each clan with its recruits needed and members out of 50, most-needed first" width="596" height="430" loading="lazy"></div>
+        <p class="cmdname">/recruiting</p>
+        <h3>Recruiting for every clan</h3>
+        <p>Recruits needed and members for every clan in the family, most-needed first, and a ping to that clan's managers when someone leaves.</p>
+      </article>
+      <article class="tile">
+        <div class="win" tabindex="0" style="--pan:0.8s"><img src="assets/shot-famegraph.webp" alt="Clan Info's /famegraph for one Highlanders player: average, median, highest and lowest fame over 10 wars, a prediction, and a line graph" width="596" height="518" loading="lazy"></div>
+        <p class="cmdname">/famegraph</p>
+        <h3>One player's fame, war by war</h3>
+        <p>A graph of a player's fame over their recent wars, with the average, median, high and low, a trend line and a prediction for the next war.</p>
+      </article>
+      <article class="tile">
+        <div class="win" tabindex="0" style="--pan:2.8s"><img src="assets/shot-members.webp" alt="Clan Info's /members for Highlanders: 45 members, each with rank, weeks in the clan and average fame per war" width="596" height="1043" loading="lazy"></div>
+        <p class="cmdname">/members</p>
+        <h3>The whole roster</h3>
+        <p>Each member's rank, weeks in the clan and average fame per war, with their Discord name if they're linked. Switch to new members, former members or who still isn't linked.</p>
+      </article>
     </div>
   </section>
 
-  <section class="alt">
-    <div class="wrap">
-      <div class="scroll-list">
-        <h2 class="display">It also</h2>
-        <dl>
-          <dt>Reminds people to attack</dt><dd>At the times you choose on war days, it pings only the members who still have decks left.</dd>
-          <dt>Reports missed attacks</dt><dd>After each war day, it posts who didn't use all four decks.</dd>
-          <dt>Gives out roles</dt><dd>New members press a Link button and enter their tag. They get their clan role, rank role and in-game name, and those follow them when they get promoted or switch clans.</dd>
-          <dt>Tracks recruiting</dt><dd>A live count of open spots for every clan, and a ping to that clan's managers when someone leaves.</dd>
-          <dt>Splits up who can do what</dt><dd>Anyone can look things up. Each clan's leaders run their own clan. Family leaders set up the server.</dd>
-        </dl>
+  <section class="plate-row also">
+    <div class="split">
+      <div class="note">
+        <h2>Who can do what</h2>
       </div>
+      <dl>
+        <div class="item"><dt>Anyone</dt><dd>can look things up.</dd></div>
+        <div class="item"><dt>Each clan's leaders</dt><dd>run their own clan.</dd></div>
+        <div class="item"><dt>Family leaders</dt><dd>set up the server.</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section id="pricing">
-    <div class="wrap">
-      <div class="pricing-head">
-        <h2 class="display">Pricing</h2>
+  <section class="plate-row" id="pricing">
+    <div class="split">
+      <div class="note">
+        <h2>Pricing</h2>
         <p>One subscription covers everyone in the server. Cancel any time with <code>/subscription</code>.</p>
       </div>
       <div class="plans">
-        <div class="plan">
-          <h3 class="display">Free</h3>
-          <div class="price">$0</div>
+        <article class="plan plan-free">
+          <header><h3>Free</h3><p class="price">$0</p></header>
           <ul>
             <li>Player and clan lookups, member lists</li>
             <li>The current and last war</li>
@@ -214,12 +136,10 @@
             <li><code>/setup</code>, clan family and leader roles</li>
             <li>Tournament standings and DeckAI scouting</li>
           </ul>
-          <a class="btn btn-line" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286">Add for free</a>
-        </div>
-        <div class="plan premium">
-          <h3 class="display">Premium</h3>
-          <div class="price">$4.99 <small>/ month per server</small></div>
-          <p class="trial">7 days free, cancel anytime</p>
+        </article>
+        <article class="plan plan-premium">
+          <header><h3>Premium</h3><p class="price">$4.99</p></header>
+          <p class="per">a month per server, first 7 days free</p>
           <ul>
             <li>War reports and previews, fame per war day, missed attacks</li>
             <li>Rank rules, and who to promote, demote or kick</li>
@@ -228,28 +148,27 @@
             <li>The recruiting tracker</li>
             <li>Older wars, fame graphs and spreadsheet downloads</li>
           </ul>
-          <a class="btn btn-scroll" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286">Add, then start the trial with /subscription</a>
-        </div>
+          <p class="after">Add the bot, then start the trial with <code>/subscription</code>.</p>
+        </article>
       </div>
     </div>
   </section>
-
-  <section class="closing alt">
-    <div class="wrap">
-      <div class="who">
-        <img src="assets/logo-192.png" alt="" width="72" height="72">
-        <div>
-          <h2 class="display">Add Clan Info to your server</h2>
-          <p>Then run <code>/setup</code>. Questions? Ask in the <a href="https://discord.gg/2QXyQxgRCU">support server</a>.</p>
-        </div>
-      </div>
-      <a class="btn btn-scroll" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286"><svg width="22" height="22" aria-hidden="true"><use href="#discord"/></svg>Add to Discord</a>
-    </div>
-  </section>
+  </div>
+  <div class="roll roll-bottom" aria-hidden="true"><div class="tube"><svg class="curl" viewBox="0 0 100 100" preserveAspectRatio="none"><circle class="rim" cx="50" cy="50" r="48.5"/><g class="spin"><path class="face" d="M50.0 17.0 L55.1 17.9 L59.9 19.7 L64.3 22.1 L68.2 25.1 L71.5 28.6 L74.1 32.6 L76.0 36.8 L77.3 41.2 L77.8 45.7 L77.5 50.1 L76.6 54.3 L75.1 58.3 L73.0 61.9 L70.4 65.0 L67.4 67.7 L64.1 69.7 L60.6 71.2 L57.0 72.1 L53.4 72.4 L49.8 72.1 L46.4 71.3 L43.3 69.9 L40.5 68.1 L38.1 66.0 L36.2 63.6 L34.7 60.9 L33.6 58.1 L33.1 55.3 L33.0 52.5 L33.4 49.8 L34.1 47.3 L35.3 45.0 L36.7 43.0 L38.4 41.3 L40.3 40.0 L42.3 39.1 L44.3 38.5 L46.4 38.3 L48.3 38.4 L50.2 38.8 L51.8 39.5 L53.3 40.5 L54.5 41.6 L55.4 42.8Z"/><path class="line" d="M76.4 87.7 L69.0 91.2 L61.3 93.3 L53.4 94.0 L45.6 93.3 L38.2 91.3 L31.3 88.0 L25.3 83.6 L20.2 78.2 L16.2 72.1 L13.3 65.6 L11.8 58.7 L11.4 51.8 L12.4 45.0 L14.4 38.6 L17.6 32.7 L21.6 27.7 L26.4 23.4 L31.8 20.2 L37.6 18.0 L43.6 17.0 L49.5 17.0 L55.3 18.0 L60.7 20.0 L65.5 22.9 L69.7 26.6 L73.0 30.8 L75.5 35.5 L77.1 40.5 L77.8 45.5 L77.5 50.5 L76.4 55.2 L74.5 59.6 L71.8 63.4 L68.7 66.7 L65.0 69.2 L61.1 71.1 L57.0 72.1 L52.9 72.4 L48.9 71.9 L45.2 70.8 L41.8 69.0 L38.9 66.8 L36.6 64.1 L34.8 61.1 L33.6 58.0 L33.0 54.8 L33.1 51.7 L33.7 48.7 L34.7 46.0 L36.3 43.6 L38.1 41.6 L40.2 40.1 L42.5 39.0 L44.8 38.4 L47.1 38.3 L49.2 38.6 L51.2 39.2 L52.9 40.2 L54.3 41.4 L55.4 42.8"/></g></svg></div></div>
 </main>
 
-<footer>
+<section class="closing">
   <div class="wrap">
+    <div>
+      <h2>Add Clan Info to your server</h2>
+      <p>Then run <code>/setup</code>. Questions? Ask in the <a href="https://discord.gg/2QXyQxgRCU">support server</a>.</p>
+    </div>
+    <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286"><svg width="20" height="20" aria-hidden="true"><use href="#discord"/></svg>Add to Discord</a>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap"><div class="inner">
     <div class="links">
       <a href="Clan-Info/">Command guide</a>
       <a href="Clan-Info/terms.html">Terms of Service</a>
@@ -257,38 +176,13 @@
       <a href="https://discord.gg/2QXyQxgRCU">Support server</a>
     </div>
     <p>Clan Info is not affiliated with, endorsed, sponsored, or specifically approved by Supercell, and Supercell is not responsible for it. See Supercell's <a href="https://supercell.com/en/fan-content-policy/">Fan Content Policy</a>.</p>
-  </div>
+  </div></div>
 </footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.2 13.6.2 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.1-.9-9.6-3.5-13.6zM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></symbol>
 </svg>
 
-<script>
-  (function () {
-    var nav = document.getElementById("nav");
-    function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 20); }
-    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
-
-    // Count Highlanders' real numbers up once the strip is on screen.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    function countUp(el) {
-      var target = +el.dataset.count, suffix = el.dataset.suffix || "", start = null;
-      function step(t) {
-        if (!start) start = t;
-        var p = Math.min((t - start) / 1400, 1), eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased).toLocaleString("en-US") + suffix;
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    }
-    var strip = document.querySelector(".ledger-card");
-    new IntersectionObserver(function (entries, io) {
-      if (!entries[0].isIntersecting) return;
-      strip.querySelectorAll("[data-count]").forEach(countUp);
-      io.disconnect();
-    }, { threshold: 0.4 }).observe(strip);
-  })();
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

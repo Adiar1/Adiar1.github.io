@@ -1,8 +1,9 @@
-/* Terms and Privacy: shared look from ../assets/site.css, with a narrow reading column. */
-.legal { max-width: 72ch; margin: 0 auto; padding: 116px 24px 72px; }
-.legal h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 2.6rem; margin: 0 0 4px; }
-.legal h2 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.5rem; margin: 34px 0 8px; }
-.legal ul { padding-left: 22px; }
-.legal li { margin: 6px 0; }
-.legal li::marker { color: var(--olive); }
-.legal .muted { color: var(--muted); }
+/* Terms and Privacy: one narrow reading column on the scroll.
+   Builds on ../assets/site.css and guide.css (for the page heading). */
+.legal { max-width: 68ch; margin: 0 auto; padding: 36px 0 48px; }
+.legal h2 { margin-top: 40px; padding-top: 14px; border-top: 2px solid var(--rule); font-size: 1.55rem; letter-spacing: .005em; }
+.legal h2:first-of-type { margin-top: 32px; }
+.legal p { margin-top: 12px; }
+.legal ul { margin: 12px 0 0; padding-left: 20px; }
+.legal li { margin: 7px 0; }
+.legal li::marker { color: var(--curl-line); }
