@@ -46,7 +46,7 @@
     <li><strong>War records.</strong> For clans a server tracks, the bot records each player's in-game name, player tag, war fame and decks used per war day. This comes from the public Clash Royale API.</li>
     <li><strong>Premium.</strong> For servers with a subscription: the server ID, the Stripe customer and subscription IDs, the subscription's status and renewal date, and the Discord user ID of whoever started the subscription. Card and bank details go straight to Stripe; the bot never sees or stores them.</li>
   </ul>
-  <p>The bot does not read the content of messages in your server. It sees only the slash commands, buttons and menus people use with it, and, for onboarding and nickname syncing, the server's member list (user IDs, roles and nicknames), which it reads from Discord when needed and does not keep.</p>
+  <p>The bot does not read the content of messages in your server. It sees only the slash commands, buttons and menus people use with it, and the server's member list (user IDs, roles and nicknames). It uses the member list to give and update roles and nicknames for linked members (onboarding and nickname syncing), and to show only people who are still in the server in its results. Discord sends the member list to the bot while it runs; the bot holds it in memory and never saves it.</p>
 
   <h2>Why</h2>
   <p>Only to provide the bot's features: showing war stats, linking members to their accounts, sending reminders and reports, keeping roles and nicknames matching the game, recruiting, and Premium billing. The data is not sold, used for advertising, or used to build profiles.</p>
