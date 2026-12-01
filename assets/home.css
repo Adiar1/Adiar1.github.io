@@ -92,11 +92,24 @@
 .plan-premium code { color: var(--on-indigo); }
 
 /* ---------- closing ---------- */
-.closing { color: var(--on-indigo); }
-.closing .wrap { padding-top: 84px; padding-bottom: 60px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; }
+.closing { color: var(--on-indigo); overflow-x: clip; }
+.closing .wrap { padding-top: 84px; padding-bottom: 60px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px 48px; }
 .closing h2 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); line-height: 1.02; text-shadow: 0 .05em 0 var(--indigo-deep); }
 .closing p { margin-top: 14px; color: var(--on-indigo-soft); font-size: 1.1rem; }
 .closing code { color: var(--on-indigo); }
+.closing .btn { margin-top: 30px; }
+
+/* The logo's inkwell and quill, as two pictures so the quill can leave the ink.
+   The quill goes in behind the front of the inkwell's mouth. --u is one pixel
+   of the drawing. */
+.inkwell { --u: calc(var(--pot, 62px) / 298); position: relative; z-index: 3; width: calc(var(--u) * 817); height: calc(var(--u) * 1109); pointer-events: none; }
+.inkwell img { position: absolute; max-width: none; }
+.inkwell .pot { left: 0; bottom: 0; width: calc(var(--u) * 298); height: calc(var(--u) * 288); }
+.inkwell .lip { z-index: 2; clip-path: inset(7.99% 0 0 0); }
+.inkwell .quill { left: calc(var(--u) * 137); top: 0; width: calc(var(--u) * 680); height: calc(var(--u) * 877); transform-origin: calc(var(--u) * 1.75) calc(var(--u) * 873.87); z-index: 1; will-change: transform; }
+/* the heading's words stay out of sight until the quill has written them */
+.closing h2 .ink { display: inline-block; }
+.closing h2.unwritten .ink { clip-path: inset(-.2em 100% -.2em -.1em); }
 
 @media (max-width: 900px) {
   .hero .wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 36px; padding-bottom: 40px; }
@@ -110,6 +123,9 @@
 }
 @media (max-width: 700px) {
   .tiles { grid-template-columns: minmax(0, 1fr); }
+  /* the inkwell sits above the line it writes, so both are in view together */
+  .closing .wrap { grid-template-columns: minmax(0, 1fr); }
+  .inkwell { order: -1; justify-self: end; margin-bottom: -14px; }
 }
 @media (max-width: 560px) {
   .hero h1 { font-size: clamp(2rem, 10vw, 2.6rem); }
@@ -122,4 +138,5 @@
   .plan .price { font-size: 2.2rem; }
   .closing .wrap { padding-top: 60px; }
   .closing .btn { width: 100%; }
+  .inkwell { --pot: 48px; }
 }

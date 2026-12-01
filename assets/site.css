@@ -9,7 +9,7 @@
   --indigo-deep: #120A29;
   --indigo-lift: #2B2050;
 
-  --paper: #F3F1D3;
+  --paper: #F0EECC;
   --paper-hi: #FDFBE6;
   --paper-shade: #E3E1BE;
   --outline: #CDC88F;
@@ -95,50 +95,43 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 .scroll { position: relative; max-width: 1252px; margin: 0 auto; padding: 4px calc(var(--roll) * .3 + 6px); overflow: clip; }
 .paper {
   margin: 0 var(--over);
-  border: solid var(--outline); border-width: 0 3px;
-  /* a little shade along both edges, where the paper curves away */
-  background: linear-gradient(90deg, var(--paper-shade), var(--paper) 22px, var(--paper) calc(100% - 22px), var(--paper-shade));
+  /* its edge lines are as heavy as the logo draws them beside the rolls */
+  border: solid; border-width: 0 calc((var(--roll) + 6px) * .052); border-color: var(--outline) var(--outline) var(--outline) var(--curl-line);
+  /* lit from the right, as in the logo */
+  background: linear-gradient(90deg, var(--paper) 68%, #F9F8DF);
   padding: calc(var(--roll) / 2 + 1px) var(--pad) calc(var(--roll) + 8px);
 }
 
 .roll { position: relative; z-index: 2; height: var(--roll); --h: var(--roll); --th: calc(var(--h) + 6px); pointer-events: none; }
-/* Each roll is the logo's own drawing, traced so it stays sharp at any size:
-   its rolled end, a stretch of tube of any length, and its rounded far end. */
-.tube {
-  position: absolute; left: calc(var(--h) * -.3); right: 0; bottom: -3px; height: var(--th);
-  padding: 0 calc(var(--th) * .9208) 0 calc(var(--th) * 1.8375);
-  background:
-    url("roll-left.svg") left top / auto 100% no-repeat border-box,
-    url("roll-right.svg") right top / auto 100% no-repeat border-box,
-    url("roll-mid.svg") left top / 100% 100% no-repeat content-box;
+/* Each roll is cut straight out of the logo, together with what the logo
+   draws on the paper beside it: the paper's edge lines and the roll's shade.
+   Its two ends keep their shape, and the straight stretch between them is
+   drawn out to the width of the paper. */
+.tube { position: absolute; border: solid transparent; }
+.roll-top .tube {
+  top: calc(-3px - var(--th) * .0106); height: calc(var(--th) * 1.4255);
+  left: calc(var(--over) - var(--th) * .0728); right: calc(var(--over) - var(--th) * .5435);
+  border-width: 0 calc(var(--th) * .7064) 0 calc(var(--th) * 1.1064);
+  border-image: url("roll-top.webp") 0 332 0 520 fill stretch;
 }
-
-/* The innermost coil of a rolled end is a line of its own. On the bottom roll,
-   the one being unrolled, it turns as the page is scrolled. The light and
-   shade drawn on the roll never move. */
-.coil {
-  position: absolute; left: 0; top: 0; height: 100%; overflow: hidden;
-  clip-path: polygon(42.8% 40%, 47.2% 39.8%, 51.5% 40.1%, 55.8% 40.8%, 60.1% 41%, 64.4% 41.1%, 68.7% 41.5%, 72.5% 42.8%, 75.2% 45%, 76.4% 48%, 76.6% 51.2%, 76.3% 54.5%, 75.8% 57.8%, 75.2% 61%, 74.3% 64.2%, 73.1% 67.4%, 71.6% 70.5%, 69.9% 73.5%, 68.1% 76.5%, 66% 79.4%, 63.5% 82.1%, 60.6% 84.6%, 57.6% 87%, 54.3% 89.2%, 50.8% 91%, 46.9% 91.9%, 42.9% 91.3%, 39.2% 89.9%, 36.1% 87.8%, 33.4% 85.2%, 31% 82.5%, 28.9% 79.6%, 27.2% 76.6%, 25.9% 73.5%, 24.8% 70.3%, 24.1% 67.1%, 23.7% 63.9%, 23.8% 60.6%, 24.1% 57.3%, 24.9% 54.1%, 26.2% 51%, 28.2% 48%, 30.7% 45.4%, 33.8% 43.1%, 37.5% 41.4%, 41.6% 40.3%);
+.roll-bottom .tube {
+  bottom: calc(-3px - var(--th) * .0156); height: calc(var(--th) * 1.4107);
+  left: calc(var(--over) - var(--th) * .0739); right: calc(var(--over) - var(--th) * .4013);
+  border-width: 0 calc(var(--th) * .6473) 0 calc(var(--th) * 1.067);
+  border-image: url("roll-bottom.webp") 0 290 0 478 fill stretch;
+  /* what it draws on the paper above it fades in below what the top roll draws */
+  --cut: clamp(0px, calc(var(--th) * .2751 + (var(--roll) + 6px) * .2447 - var(--gap, 100vh)), calc(var(--th) * .2751));
+  -webkit-mask-image: linear-gradient(180deg, transparent var(--cut), #000 calc(var(--cut) + var(--th) * .12));
+  mask-image: linear-gradient(180deg, transparent var(--cut), #000 calc(var(--cut) + var(--th) * .12));
 }
-.coil path {
-  fill: none; stroke: var(--curl-line); stroke-width: calc(var(--th) * .046); stroke-linecap: round; stroke-linejoin: round;
-  vector-effect: non-scaling-stroke; transform: rotate(0deg);
-}
-.roll-bottom .coil path { transform: rotate(calc(var(--turn, 0deg) + 0deg)); }
-
-/* the paper darkens a touch where it curves into a roll; the shade belongs to
-   the roll, so the paper slides through it */
-.tube::after { content: ""; position: absolute; left: calc(var(--over) + var(--h) * .3); right: var(--over); height: 18px; }
-.roll-top .tube::after { top: calc(100% - var(--th) * .05); background: linear-gradient(180deg, rgba(128, 124, 78, .3), rgba(128, 124, 78, .1) 45%, rgba(128, 124, 78, 0)); }
-.roll-bottom .tube::after { bottom: calc(100% - var(--th) * .045); background: linear-gradient(0deg, rgba(128, 124, 78, .3), rgba(128, 124, 78, .1) 45%, rgba(128, 124, 78, 0)); opacity: var(--open, 1); }
 
 .roll-top { margin-bottom: calc(var(--roll) / -2); }
 .roll-bottom {
-  position: sticky; bottom: 0; margin-top: calc(-1 * var(--roll) + var(--roll-thin) / 2);
+  position: sticky; bottom: 4px; margin-top: calc(-1 * var(--roll) + var(--roll-thin) / 2);
   --h: calc(var(--roll) - (var(--roll) - var(--roll-thin)) * var(--p, 0));
 }
-/* below the bottom roll nothing has been unrolled yet, wherever the window ends */
-.roll-bottom::before { content: ""; position: absolute; left: -50vw; right: -50vw; top: calc(100% - var(--h) / 2); height: 300vh; background: var(--indigo); }
+/* behind the bottom roll and below it nothing has been unrolled yet, wherever the window ends */
+.roll-bottom::before { content: ""; position: absolute; left: -50vw; right: -50vw; top: calc(100% + 3px - var(--th) * .8371); height: 300vh; background: var(--indigo); }
 
 /* ---------- footer ---------- */
 .foot { color: var(--on-indigo-soft); font-size: .94rem; }
@@ -158,9 +151,8 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 }
 @media (max-width: 560px) {
   :root { --roll: 44px; --roll-thin: 30px; --over: 6px; --pad: 17px; }
-  .scroll { padding: 4px calc(var(--roll) * .3 + 1px); }
+  .scroll { padding: 4px calc(var(--roll) * .3 + 9px); }
   .wrap { padding: 0 22px; }
-  .paper { background: linear-gradient(90deg, var(--paper-shade), var(--paper) 12px, var(--paper) calc(100% - 12px), var(--paper-shade)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
