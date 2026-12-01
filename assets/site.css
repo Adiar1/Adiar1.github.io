@@ -115,9 +115,8 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 .curl .spin { transform-box: view-box; transform-origin: 50% 50%; transform: rotate(var(--turn, 0deg)); }
 
 /* the paper darkens a touch where it curves into a roll */
-.tube::after { content: ""; position: absolute; left: calc(var(--over) + 3px); right: calc(var(--over) + 3px); height: 16px; }
+.roll-top .tube::after { content: ""; position: absolute; left: calc(var(--over) + 3px); right: calc(var(--over) + 3px); height: 16px; }
 .roll-top .tube::after { top: calc(100% + 3px); background: linear-gradient(180deg, rgba(128, 124, 78, .26), rgba(128, 124, 78, 0)); }
-.roll-bottom .tube::after { bottom: calc(100% + 3px); background: linear-gradient(0deg, rgba(128, 124, 78, .26), rgba(128, 124, 78, 0)); opacity: var(--open, 1); }
 
 .roll-top { margin-bottom: calc(var(--roll) / -2); }
 .roll-top .spin { transform: none; }
