@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clan Info · Every war, written down</title>
-<meta name="description" content="Clan Info is the Discord bot that keeps the record for Clash Royale clans and clan families: war reports, previews, promotions, reminders, recruiting and automatic roles.">
-<meta property="og:title" content="Clan Info · Every war, written down">
-<meta property="og:description" content="The Discord bot that keeps the record for Clash Royale clan families.">
+<title>Clan Info · A Discord bot for Clash Royale clans</title>
+<meta name="description" content="Clan Info is a Discord bot for Clash Royale clans and clan families: war reports, promotion lists, war-day reminders, recruiting and member roles.">
+<meta property="og:title" content="Clan Info · A Discord bot for Clash Royale clans">
+<meta property="og:description" content="War reports, promotion lists, reminders, recruiting and member roles for one clan or a whole family.">
 <meta property="og:image" content="https://adiar1.github.io/assets/icon.png">
 <meta property="og:url" content="https://adiar1.github.io/">
 <meta name="theme-color" content="#1E133E">
@@ -15,215 +15,104 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root {
-    --indigo: #1E133E;
-    --indigo-deep: #120A27;
-    --indigo-raised: #2A1D52;
-    --parchment: #F0EECC;
-    --parchment-light: #FCFBE5;
-    --olive: #B7B48B;
-    --olive-dark: #8C895F;
-    --silver: #C8C8CC;
-    --ink: #1B1B1F;
-    --text: #F4F1DE;
-    --muted: #B9B2D3;
-    --line: rgba(240, 238, 204, .14);
-    --max: 1160px;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--indigo-deep);
-    color: var(--text);
-    font: 17px/1.6 "Nunito", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
-  img { max-width: 100%; height: auto; display: block; }
-  a { color: var(--parchment); }
-  :focus-visible { outline: 3px solid var(--olive); outline-offset: 3px; border-radius: 8px; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-  .display { font-family: "Lilita One", "Nunito", sans-serif; font-weight: 400; letter-spacing: .005em; }
-
-  /* ---------- nav ---------- */
-  nav.top { position: fixed; inset: 0 0 auto; z-index: 20; transition: background .25s, border-color .25s; border-bottom: 1px solid transparent; }
-  nav.top.scrolled { background: rgba(18, 10, 39, .86); backdrop-filter: blur(12px); border-bottom-color: var(--line); }
-  nav.top .wrap { display: flex; align-items: center; gap: 32px; height: 72px; }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-size: 1.5rem; }
-  .brand img { width: 40px; height: 40px; }
-  nav.top ul { display: flex; gap: 26px; list-style: none; margin: 0 0 0 auto; padding: 0; }
-  nav.top ul a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: .95rem; }
-  nav.top ul a:hover { color: var(--text); }
-
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 24px; border-radius: 12px; font-weight: 800; font-size: 1.02rem; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease, background .15s; }
-  .btn-scroll { background: var(--parchment); color: var(--indigo); box-shadow: 0 4px 0 var(--olive-dark), 0 14px 30px -12px rgba(240,238,204,.45); }
-  .btn-scroll:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--olive-dark), 0 18px 34px -12px rgba(240,238,204,.55); }
-  .btn-scroll:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--olive-dark); }
-  .btn-line { color: var(--text); border: 2px solid var(--line); }
-  .btn-line:hover { border-color: var(--olive); }
-  .btn-sm { padding: 9px 16px; font-size: .92rem; border-radius: 10px; }
-
   /* ---------- hero ---------- */
-  header.hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 120px 0 80px; overflow: hidden;
-    background:
-      radial-gradient(1100px 600px at 78% 40%, rgba(240,238,204,.10), transparent 60%),
-      radial-gradient(900px 700px at 10% 0%, #2B1C5A 0%, transparent 60%),
-      linear-gradient(180deg, var(--indigo) 0%, var(--indigo-deep) 100%); }
-  .hero .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; width: 100%; }
-  h1 { font-size: clamp(3rem, 7vw, 5.6rem); line-height: .98; margin: 0 0 26px; }
-  h1 .written { position: relative; color: var(--parchment); white-space: nowrap; }
-  h1 .written svg { position: absolute; left: 0; right: 0; bottom: -.16em; width: 100%; height: .3em; overflow: visible; }
-  h1 .written path { fill: none; stroke: var(--olive); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; animation: ink 1.4s .6s cubic-bezier(.6,.1,.2,1) forwards; }
-  @keyframes ink { to { stroke-dashoffset: 0; } }
-  .lede { font-size: 1.25rem; color: var(--muted); max-width: 31em; margin: 0 0 36px; }
+  header.hero { padding: 132px 0 96px; background: linear-gradient(180deg, var(--indigo) 0%, var(--indigo-deep) 100%); }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  h1 { font-size: clamp(2.6rem, 5.4vw, 4.2rem); line-height: 1.02; margin: 0 0 22px; }
+  .lede { font-size: 1.2rem; color: var(--muted); max-width: 30em; margin: 0 0 32px; }
   .cta { display: flex; flex-wrap: wrap; gap: 14px; }
-  .proof { margin-top: 30px; color: var(--muted); font-size: .98rem; display: flex; align-items: center; gap: 10px; }
-  .proof b { color: var(--parchment); }
-
-  .crest { position: relative; justify-self: center; width: min(460px, 90%); aspect-ratio: 1; }
-  .crest .glow { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(240,238,204,.22), transparent 65%); animation: breathe 6s ease-in-out infinite; }
-  .crest img { position: relative; width: 100%; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); animation: float 7s ease-in-out infinite; }
-  @keyframes float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-18px) rotate(2deg); } }
-  @keyframes breathe { 0%,100% { opacity: .7; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
-
-  .motes { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-  .motes span { position: absolute; bottom: -20px; width: 6px; height: 6px; border-radius: 50%; background: var(--parchment); opacity: 0; animation: rise linear infinite; }
-  @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: .5; } 90% { opacity: .35; } 100% { transform: translateY(-105vh); opacity: 0; } }
-
-  .scroll-cue { position: absolute; left: 50%; bottom: 26px; z-index: 2; transform: translateX(-50%); color: var(--muted); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; display: grid; justify-items: center; gap: 8px; text-decoration: none; }
-  .scroll-cue i { width: 2px; height: 34px; background: linear-gradient(var(--olive), transparent); animation: cue 1.8s ease-in-out infinite; }
-  @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  .price-note { margin-top: 22px; color: var(--muted); font-size: .98rem; }
+  .price-note b { color: var(--parchment); }
+  .hero-shot img { border-radius: 14px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.06); }
+  .hero-shot figcaption { margin-top: 12px; font-size: .85rem; color: var(--muted); }
 
   /* ---------- ledger strip (real numbers) ---------- */
-  .ledger { position: relative; z-index: 3; margin-top: -48px; }
-  .ledger-card { background: var(--parchment); color: var(--indigo); border-radius: 18px; padding: 26px 34px; display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 30px; align-items: center; box-shadow: 0 6px 0 var(--olive-dark), 0 40px 80px -30px rgba(0,0,0,.7); border: 2px solid var(--olive); }
-  .ledger-card .source { font-size: .88rem; color: #57543A; max-width: 15em; line-height: 1.4; }
+  .ledger { margin-top: -44px; position: relative; }
+  .ledger-card { background: var(--parchment); color: var(--indigo); border-radius: 16px; padding: 24px 32px; display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 28px; align-items: center; box-shadow: 0 6px 0 var(--olive-dark); border: 2px solid var(--olive); }
+  .ledger-card .source { font-size: .9rem; color: #57543A; max-width: 15em; line-height: 1.4; }
   .ledger-card .source strong { display: block; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.2rem; color: var(--indigo); }
-  .stat { border-left: 2px dashed rgba(30,19,62,.2); padding-left: 26px; }
-  .stat .num { font-family: "Lilita One", sans-serif; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1; color: var(--indigo); }
+  .stat { border-left: 2px dashed rgba(30,19,62,.2); padding-left: 24px; }
+  .stat .num { font-family: "Lilita One", sans-serif; font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1; }
   .stat .lbl { font-size: .92rem; color: #57543A; font-weight: 700; margin-top: 6px; }
 
-  /* ---------- showcase ---------- */
-  section { padding: 120px 0; }
-  .section-head { max-width: 640px; margin-bottom: 70px; }
-  .section-head h2, .row h3 { font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1.05; margin: 0 0 16px; }
-  .section-head p { color: var(--muted); font-size: 1.15rem; margin: 0; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; margin-bottom: 130px; }
+  /* ---------- tour ---------- */
+  section { padding: 110px 0; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-bottom: 120px; }
   .row:last-child { margin-bottom: 0; }
   .row.flip .shot { order: 2; }
-  .row h3 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
-  .row p { color: var(--muted); font-size: 1.1rem; margin: 0 0 22px; }
-  .cmd { display: inline-block; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .92rem; color: var(--parchment); background: var(--indigo-raised); border: 1px solid var(--line); padding: 4px 10px; border-radius: 8px; margin-bottom: 18px; }
-  .row ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  .row li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; color: var(--text); }
-  .row li svg { margin-top: 4px; color: var(--olive); }
+  .row h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.1; margin: 0 0 14px; }
+  .row p { color: var(--muted); font-size: 1.08rem; margin: 0 0 16px; }
+  .row ul { margin: 0; padding-left: 20px; color: var(--text); }
+  .row li { margin: 6px 0; }
+  .row li::marker { color: var(--olive); }
+  .cmd { display: inline-block; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .9rem; color: var(--parchment); background: var(--indigo-raised); border: 1px solid var(--line); padding: 3px 9px; border-radius: 7px; margin-bottom: 14px; }
+  .shot { margin: 0; justify-self: center; width: 100%; max-width: 520px; }
+  .shot img { border-radius: 14px; background: #313338; box-shadow: 0 40px 80px -30px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.06); }
+  .shot figcaption { margin-top: 12px; font-size: .85rem; color: var(--muted); }
 
-  .shot { position: relative; margin: 0; width: 100%; max-width: 520px; justify-self: center; }
-  .shot::before { content: ""; position: absolute; inset: -18px -18px 18px 18px; border-radius: 22px; background: var(--indigo-raised); border: 1px solid var(--line); transform: rotate(-2.2deg); transition: transform .5s ease; }
-  .row.flip .shot::before { inset: -18px 18px 18px -18px; transform: rotate(2.2deg); }
-  .shot img { position: relative; border-radius: 14px; background: #313338; box-shadow: 0 40px 80px -30px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.06); transition: transform .5s ease; }
-  .shot:hover img { transform: translateY(-6px); }
-  .shot:hover::before { transform: rotate(-3.5deg); }
-  .row.flip .shot:hover::before { transform: rotate(3.5deg); }
-  .shot figcaption { position: relative; margin-top: 16px; font-size: .85rem; color: var(--muted); }
+  /* ---------- the rest ---------- */
+  .alt { background: var(--indigo); }
+  .scroll-list { max-width: 900px; margin: 0 auto; background: var(--parchment-light); color: var(--indigo); border-radius: 10px; padding: 48px 56px; border: 2px solid var(--olive); position: relative; }
+  .scroll-list::before, .scroll-list::after { content: ""; position: absolute; left: -12px; right: -12px; height: 30px; border-radius: 15px; background: linear-gradient(180deg, #F7F5DA, #D6D3A8); border: 2px solid var(--olive-dark); }
+  .scroll-list::before { top: -16px; }
+  .scroll-list::after { bottom: -16px; }
+  .scroll-list h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0 0 22px; color: var(--indigo); }
+  .scroll-list dl { margin: 0; display: grid; grid-template-columns: 200px 1fr; gap: 14px 28px; }
+  .scroll-list dt { font-weight: 800; }
+  .scroll-list dd { margin: 0; color: #4A4733; }
 
-  /* ---------- runs itself (scroll list) ---------- */
-  .alt { background: linear-gradient(180deg, var(--indigo-deep), var(--indigo) 40%, var(--indigo-deep)); }
-  .scroll-list { position: relative; max-width: 980px; margin: 0 auto; background: var(--parchment-light); color: var(--indigo); border-radius: 10px; padding: 56px 64px; box-shadow: 0 50px 90px -40px rgba(0,0,0,.8); border: 2px solid var(--olive); }
-  .scroll-list::before, .scroll-list::after { content: ""; position: absolute; left: -14px; right: -14px; height: 34px; border-radius: 17px; background: linear-gradient(180deg, #F7F5DA, #D6D3A8); border: 2px solid var(--olive-dark); }
-  .scroll-list::before { top: -18px; }
-  .scroll-list::after { bottom: -18px; }
-  .scroll-list h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin: 0 0 8px; text-align: center; color: var(--indigo); }
-  .scroll-list > p { text-align: center; color: #57543A; margin: 0 auto 40px; max-width: 34em; }
-  .entries { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 48px; }
-  .entry { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding-bottom: 22px; border-bottom: 2px dashed rgba(30,19,62,.15); }
-  .entry .seal { width: 44px; height: 44px; border-radius: 50%; background: var(--indigo); color: var(--parchment); display: grid; place-items: center; }
-  .entry h4 { margin: 2px 0 4px; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.3rem; color: var(--indigo); }
-  .entry p { margin: 0; color: #4A4733; font-size: 1rem; }
-
-  /* ---------- pricing ---------- */
-  .plans { display: grid; grid-template-columns: 1fr 1.15fr; gap: 26px; max-width: 940px; margin: 0 auto; }
-  .plan { border-radius: 20px; padding: 36px; border: 2px solid var(--line); background: rgba(42,29,82,.45); display: flex; flex-direction: column; }
-  .plan.premium { background: var(--parchment); color: var(--indigo); border-color: var(--olive); box-shadow: 0 6px 0 var(--olive-dark), 0 40px 80px -40px rgba(240,238,204,.35); }
-  .plan h3 { margin: 0; font-size: 1.8rem; }
-  .plan .price { font-family: "Lilita One", sans-serif; font-size: 3.4rem; line-height: 1; margin: 14px 0 4px; }
+  .plans { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; max-width: 900px; }
+  .plan { border-radius: 18px; padding: 32px; border: 2px solid var(--line); background: rgba(42,29,82,.45); display: flex; flex-direction: column; }
+  .plan.premium { background: var(--parchment); color: var(--indigo); border-color: var(--olive); box-shadow: 0 6px 0 var(--olive-dark); }
+  .plan h3 { margin: 0; font-size: 1.6rem; }
+  .plan .price { font-family: "Lilita One", sans-serif; font-size: 3rem; line-height: 1; margin: 12px 0 18px; }
   .plan .price small { font-family: "Nunito", sans-serif; font-size: 1rem; font-weight: 700; opacity: .7; }
-  .plan .for { margin: 0 0 24px; opacity: .75; }
-  .plan ul { list-style: none; padding: 0; margin: 0 0 30px; display: grid; gap: 11px; }
-  .plan li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
-  .plan li svg { margin-top: 4px; color: var(--olive); }
-  .plan.premium li svg { color: var(--olive-dark); }
+  .plan ul { margin: 0 0 26px; padding-left: 20px; }
+  .plan li { margin: 7px 0; }
+  .plan li::marker { color: var(--olive); }
+  .plan.premium li::marker { color: var(--olive-dark); }
   .plan .btn { margin-top: auto; }
   .plan.premium .btn-scroll { background: var(--indigo); color: var(--parchment); box-shadow: 0 4px 0 #0B0618; }
-  .plan code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; }
+  .pricing-head { margin-bottom: 40px; }
+  .pricing-head h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0 0 10px; }
+  .pricing-head p { color: var(--muted); margin: 0; }
 
-  /* ---------- final ---------- */
-  .final { text-align: center; padding: 140px 0; position: relative; overflow: hidden; }
-  .final img { width: 120px; margin: 0 auto 24px; animation: float 7s ease-in-out infinite; }
-  .final h2 { font-size: clamp(2.4rem, 5vw, 4rem); margin: 0 0 16px; }
-  .final p { color: var(--muted); font-size: 1.15rem; margin: 0 auto 34px; max-width: 30em; }
-  .final .cta { justify-content: center; }
-
-  footer { border-top: 1px solid var(--line); padding: 36px 0 52px; color: var(--muted); font-size: .92rem; }
-  footer .wrap { display: grid; gap: 14px; }
-  footer .links { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
-  footer a { color: var(--muted); }
-  footer a:hover { color: var(--text); }
-
-  /* ---------- reveal ---------- */
-  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-  .reveal.in { opacity: 1; transform: none; }
-  .reveal.d1 { transition-delay: .1s; } .reveal.d2 { transition-delay: .2s; } .reveal.d3 { transition-delay: .3s; }
-  .hero .reveal { transition-duration: 1s; }
+  .closing { padding: 100px 0 110px; }
+  .closing .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+  .closing .who { display: flex; align-items: center; gap: 18px; }
+  .closing img { width: 72px; }
+  .closing h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin: 0; }
+  .closing p { margin: 4px 0 0; color: var(--muted); }
 
   @media (max-width: 920px) {
     .hero .wrap, .row { grid-template-columns: 1fr; }
     .row.flip .shot { order: 0; }
-    .crest { width: min(320px, 70%); order: -1; }
     .ledger-card { grid-template-columns: 1fr 1fr 1fr; }
     .ledger-card .source { grid-column: 1 / -1; max-width: none; }
     .stat:first-of-type { border-left: 0; padding-left: 0; }
-    .entries, .plans { grid-template-columns: 1fr; }
-    nav.top ul { display: none; }
-    nav.top .wrap { justify-content: space-between; }
+    .plans { grid-template-columns: 1fr; }
+    .scroll-list dl { grid-template-columns: 1fr; gap: 4px; }
+    .scroll-list dd { margin-bottom: 12px; }
   }
   @media (max-width: 560px) {
-    header.hero { padding-top: 92px; min-height: auto; padding-bottom: 96px; }
-    .crest { width: 170px; }
-    .scroll-cue { display: none; }
-    .ledger-card { grid-template-columns: 1fr; padding: 24px; gap: 18px; }
-    .stat { border-left: 0; padding-left: 0; border-top: 2px dashed rgba(30,19,62,.2); padding-top: 16px; }
-    section { padding: 84px 0; }
-    .row { gap: 50px; margin-bottom: 90px; }
-    .scroll-list { padding: 44px 24px; }
+    header.hero { padding: 100px 0 84px; }
+    .ledger-card { grid-template-columns: 1fr; padding: 22px; gap: 16px; }
+    .stat { border-left: 0; padding-left: 0; border-top: 2px dashed rgba(30,19,62,.2); padding-top: 14px; }
+    section { padding: 80px 0; }
+    .row { gap: 36px; margin-bottom: 80px; }
+    .scroll-list { padding: 40px 22px; }
     .cta .btn { width: 100%; }
-    .shot::before { inset: -10px -10px 10px 10px; }
-    .row.flip .shot::before { inset: -10px 10px 10px -10px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
-    h1 .written path { stroke-dashoffset: 0; }
-    .motes { display: none; }
   }
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="quill" viewBox="0 0 24 24"><path fill="currentColor" d="M21 3c-6 0-11.5 3.6-13.7 9.2L5 18.5l1.4.5 1.2-3.2c4.8-.4 8.6-2.6 10.3-6.3-1.4.5-2.8.7-4.3.6 2.6-1 4.6-2.9 5.6-5.3L21 3zM4.6 20.2l-.9 1.8 1.6-.6.5-1.4-1.2.2z"/></symbol>
-  <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.2 13.6.2 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.1-.9-9.6-3.5-13.6zM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></symbol>
-</svg>
-
 <nav class="top" id="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand display" href="./"><img src="assets/logo-192.png" alt="" width="40" height="40">Clan Info</a>
     <ul>
-      <li><a href="#tour">Tour</a></li>
-      <li><a href="#automatic">Automatic</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="Clan-Info/">Commands</a></li>
     </ul>
@@ -232,30 +121,28 @@
 </nav>
 
 <header class="hero">
-  <div class="motes" id="motes" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <h1 class="display reveal">Every war,<br><span class="written">written down.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 60 4, 120 18, 180 9 S 270 6, 296 11"/></svg></span></h1>
-      <p class="lede reveal d1">Clan Info keeps the record for your Clash Royale clan family, right in Discord. War reports, next week's scouting, who's earned a promotion, and the roles that follow them.</p>
-      <div class="cta reveal d2">
-        <a class="btn btn-scroll" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286"><svg width="22" height="22"><use href="#discord"/></svg>Add to Discord</a>
-        <a class="btn btn-line" href="#tour">See it in action</a>
+      <h1 class="display">A Discord bot for running Clash Royale clans</h1>
+      <p class="lede">War reports, promotion lists, war-day reminders, recruiting and member roles, for one clan or a whole family of clans.</p>
+      <div class="cta">
+        <a class="btn btn-scroll" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286"><svg width="22" height="22" aria-hidden="true"><use href="#discord"/></svg>Add to Discord</a>
+        <a class="btn btn-line" href="Clan-Info/">Read the commands</a>
       </div>
-      <p class="proof reveal d3"><svg width="18" height="18" style="color:var(--olive)"><use href="#quill"/></svg><span>Free to add. Premium is <b>$4.99 a month</b> per server.</span></p>
+      <p class="price-note">Free to add. Premium is <b>$4.99 a month</b> per server.</p>
     </div>
-    <div class="crest reveal d1">
-      <div class="glow"></div>
-      <img src="assets/logo.png" alt="Clan Info logo: a scroll with a quill and ink bottle" width="512" height="512">
-    </div>
+    <figure class="hero-shot">
+      <img src="assets/shot-warreport.png" alt="Clan Info's /warreport for Highlanders: 1st of 5 with 125,025 fame, race standings, 734 of 800 decks used, top performers and unused decks" width="596" height="686">
+      <figcaption>A real <code>/warreport</code>. Discord mentions blurred.</figcaption>
+    </figure>
   </div>
-  <a class="scroll-cue" href="#ledger" aria-label="Scroll down"><span>Scroll</span><i></i></a>
 </header>
 
-<div class="ledger" id="ledger">
+<div class="ledger">
   <div class="wrap">
-    <div class="ledger-card reveal">
-      <div class="source"><strong>Highlanders, last week</strong>Straight from a real <code>/warreport</code>, season 138, week 4.</div>
-      <div class="stat"><div class="num" data-count="125025">125,025</div><div class="lbl">fame earned, finished 1st of 5</div></div>
+    <div class="ledger-card">
+      <div class="source"><strong>Highlanders, last week</strong>From that <code>/warreport</code>, season 138, week 4.</div>
+      <div class="stat"><div class="num" data-count="125025">125,025</div><div class="lbl">fame, finished 1st of 5</div></div>
       <div class="stat"><div class="num" data-count="734" data-suffix=" / 800">734 / 800</div><div class="lbl">war decks used</div></div>
       <div class="stat"><div class="num" data-count="49">49</div><div class="lbl">members battled</div></div>
     </div>
@@ -263,113 +150,81 @@
 </div>
 
 <main>
-  <section id="tour">
+  <section>
     <div class="wrap">
-      <div class="section-head reveal">
-        <h2 class="display">What your leaders actually see</h2>
-        <p>Real replies from Clan Info for the Highlanders clan. Nothing mocked up.</p>
-      </div>
-
-      <div class="row">
-        <figure class="shot reveal">
-          <img src="assets/shot-warreport.png" alt="Clan Info's /warreport for Highlanders: 1st of 5 with 125,025 fame, race standings, 734 of 800 decks used, top performers and unused decks" width="596" height="686" loading="lazy">
-          <figcaption>Discord mentions blurred.</figcaption>
-        </figure>
-        <div class="reveal d1">
-          <span class="cmd">/warreport</span>
-          <h3 class="display">Know how last week went</h3>
-          <p>Where you placed, how the other four clans did, who carried, and who left decks on the table. Ready the moment the week ends.</p>
-          <ul>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Race standings with fame and finish day for every clan</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Top performers and unused decks, linked to Discord</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Download it all as a spreadsheet</span></li>
-          </ul>
-        </div>
-      </div>
-
       <div class="row flip">
-        <figure class="shot reveal">
-          <img src="assets/shot-warpreview.png" alt="Clan Info's /warpreview for Highlanders: the five clans in this week's race ranked by average placement, plus the roster check" width="596" height="789" loading="lazy">
+        <figure class="shot">
+          <img src="assets/shot-warpreview.png" alt="Clan Info's /warpreview for Highlanders: the five clans in this week's race ranked by average placement, plus a roster check" width="596" height="789" loading="lazy">
         </figure>
-        <div class="reveal d1">
+        <div>
           <span class="cmd">/warpreview</span>
-          <h3 class="display">Scout the week ahead</h3>
-          <p>Before battle days start, see who you're up against, ranked by how they've really placed, and whether your own roster is ready.</p>
-          <ul>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Every opponent's last five placements and weekly fame</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Open slots and members not linked to Discord yet</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Who left decks unused last week</span></li>
-          </ul>
+          <h2 class="display">This week's opponents</h2>
+          <p>On training days, see the four clans you'll race against, ranked by where they've actually placed over their last five races. It ends with a roster check: open slots, who isn't linked to Discord, and who left decks unused last week.</p>
         </div>
       </div>
 
       <div class="row">
-        <figure class="shot reveal">
+        <figure class="shot">
           <img src="assets/shot-whotopromote.png" alt="Clan Info's /whotopromote for Highlanders: five members with 48 of 48 decks used, fame per deck and wars fought" width="596" height="769" loading="lazy">
           <figcaption>Discord mentions blurred.</figcaption>
         </figure>
-        <div class="reveal d1">
+        <div>
           <span class="cmd">/whotopromote · /whotodemote · /whotokick</span>
-          <h3 class="display">Promote the right people</h3>
-          <p>Set what each rank takes, like every deck used or a weekly fame minimum, and the bot tells you exactly who's earned it and who's slipped.</p>
+          <h2 class="display">Who's earned a promotion</h2>
+          <p>Write down what each rank takes with <code>/rankrules</code>: every deck used, a weekly fame minimum, a top share of the clan, or any mix. The three commands then list exactly who's earned a rank, who's slipped, and who's below the bar, with the reason for each.</p>
           <ul>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Counts only the war days someone was actually in the family</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Follows players who move between your clans</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Templates for the common setups, editable per rank</span></li>
+            <li>Only war days someone was actually in the family count, so a player who joined on day 3 isn't marked down for days 1 and 2.</li>
+            <li>Players who move between your clans keep their record.</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="automatic" class="alt">
+  <section class="alt">
     <div class="wrap">
-      <div class="scroll-list reveal">
-        <h2 class="display">And the chores take care of themselves</h2>
-        <p>Set it up once with <code>/setup</code>. After that the bot keeps working when nobody's looking.</p>
-        <div class="entries">
-          <div class="entry"><div class="seal"><svg width="20" height="20"><use href="#quill"/></svg></div><div><h4>War-day reminders</h4><p>At the times you pick, it pings only the people who still have decks left.</p></div></div>
-          <div class="entry"><div class="seal"><svg width="20" height="20"><use href="#quill"/></svg></div><div><h4>Missed-attack reports</h4><p>After each war day, a list of who didn't play all four decks.</p></div></div>
-          <div class="entry"><div class="seal"><svg width="20" height="20"><use href="#quill"/></svg></div><div><h4>Roles that follow the game</h4><p>New members press Link, enter their tag, and get their clan and rank roles. Promotions update them every hour.</p></div></div>
-          <div class="entry"><div class="seal"><svg width="20" height="20"><use href="#quill"/></svg></div><div><h4>Recruiting tracker</h4><p>A live count of open spots per clan, and a ping to the right leader when someone leaves.</p></div></div>
-          <div class="entry"><div class="seal"><svg width="20" height="20"><use href="#quill"/></svg></div><div><h4>Nicknames that match</h4><p>Everyone's server name set to their in-game name, kept up to date.</p></div></div>
-          <div class="entry"><div class="seal"><svg width="20" height="20"><use href="#quill"/></svg></div><div><h4>Leaders stay in their lane</h4><p>Each clan's leadership runs its own clan. Family leaders run everything.</p></div></div>
-        </div>
+      <div class="scroll-list">
+        <h2 class="display">It also</h2>
+        <dl>
+          <dt>Reminds people to attack</dt><dd>At the times you choose on war days, it pings only the members who still have decks left.</dd>
+          <dt>Reports missed attacks</dt><dd>After each war day, it posts who didn't use all four decks.</dd>
+          <dt>Gives out roles</dt><dd>New members press a Link button and enter their tag. They get their clan role, rank role and in-game name, and those follow them when they get promoted or switch clans.</dd>
+          <dt>Tracks recruiting</dt><dd>A live count of open spots for every clan, and a ping to that clan's managers when someone leaves.</dd>
+          <dt>Splits up who can do what</dt><dd>Anyone can look things up. Each clan's leaders run their own clan. Family leaders set up the server.</dd>
+        </dl>
       </div>
     </div>
   </section>
 
   <section id="pricing">
     <div class="wrap">
-      <div class="section-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
-        <h2 class="display">Free to add. $4.99 to run the clan.</h2>
+      <div class="pricing-head">
+        <h2 class="display">Pricing</h2>
         <p>One subscription covers everyone in the server. Cancel any time with <code>/subscription</code>.</p>
       </div>
       <div class="plans">
-        <div class="plan reveal">
+        <div class="plan">
           <h3 class="display">Free</h3>
           <div class="price">$0</div>
-          <p class="for">For looking things up</p>
           <ul>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Player and clan stats, member lists</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Current and last war tables</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Account linking and nickname sync</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Clan family, <code>/setup</code> and access levels</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Tournament rankings and DeckAI scouting</span></li>
+            <li>Player and clan lookups, member lists</li>
+            <li>The current and last war</li>
+            <li>Account linking and nickname sync</li>
+            <li><code>/setup</code>, clan family and leader roles</li>
+            <li>Tournament standings and DeckAI scouting</li>
           </ul>
           <a class="btn btn-line" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286">Add for free</a>
         </div>
-        <div class="plan premium reveal d1">
+        <div class="plan premium">
           <h3 class="display">Premium</h3>
           <div class="price">$4.99 <small>/ month per server</small></div>
-          <p class="for">For running the clan</p>
           <ul>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Everything in Free</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>War reports, previews, daily fame and missed attacks</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Rank rules with who to promote, demote or kick</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Link button with roles that update every hour</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Reminders and the recruiting tracker</span></li>
-            <li><svg width="16" height="16"><use href="#quill"/></svg><span>Older wars, fame graphs and spreadsheet downloads</span></li>
+            <li>War reports and previews, fame per war day, missed attacks</li>
+            <li>Rank rules, and who to promote, demote or kick</li>
+            <li>The Link button, with roles kept in sync every hour</li>
+            <li>War-day reminders</li>
+            <li>The recruiting tracker</li>
+            <li>Older wars, fame graphs and spreadsheet downloads</li>
           </ul>
           <a class="btn btn-scroll" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286">Add, then run /subscription</a>
         </div>
@@ -377,15 +232,16 @@
     </div>
   </section>
 
-  <section class="final">
-    <div class="wrap reveal">
-      <img src="assets/logo-192.png" alt="" width="120" height="120">
-      <h2 class="display">Put down the spreadsheet.</h2>
-      <p>Add Clan Info, run <code>/setup</code>, and let the bot keep the record.</p>
-      <div class="cta">
-        <a class="btn btn-scroll" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286"><svg width="22" height="22"><use href="#discord"/></svg>Add to Discord</a>
-        <a class="btn btn-line" href="Clan-Info/">Read the commands</a>
+  <section class="closing alt">
+    <div class="wrap">
+      <div class="who">
+        <img src="assets/logo-192.png" alt="" width="72" height="72">
+        <div>
+          <h2 class="display">Add Clan Info to your server</h2>
+          <p>Then run <code>/setup</code>. Questions? Message <strong>@adiar.</strong> on Discord.</p>
+        </div>
       </div>
+      <a class="btn btn-scroll" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286"><svg width="22" height="22" aria-hidden="true"><use href="#discord"/></svg>Add to Discord</a>
     </div>
   </section>
 </main>
@@ -396,62 +252,39 @@
       <a href="Clan-Info/">Command guide</a>
       <a href="Clan-Info/terms.html">Terms of Service</a>
       <a href="Clan-Info/privacy.html">Privacy Policy</a>
-      <span>Support: message <strong>@adiar.</strong> on Discord</span>
     </div>
     <p>Clan Info is not affiliated with, endorsed, sponsored, or specifically approved by Supercell, and Supercell is not responsible for it. See Supercell's <a href="https://supercell.com/en/fan-content-policy/">Fan Content Policy</a>.</p>
   </div>
 </footer>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.2 13.6.2 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.1-.9-9.6-3.5-13.6zM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></symbol>
+</svg>
+
 <script>
   (function () {
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // nav background once you scroll
     var nav = document.getElementById("nav");
     function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 20); }
     window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-    // count up the real numbers
+    // Count Highlanders' real numbers up once the strip is on screen.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
     function countUp(el) {
-      var target = +el.dataset.count, suffix = el.dataset.suffix || "", start = null, dur = 1600;
+      var target = +el.dataset.count, suffix = el.dataset.suffix || "", start = null;
       function step(t) {
         if (!start) start = t;
-        var p = Math.min((t - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+        var p = Math.min((t - start) / 1400, 1), eased = 1 - Math.pow(1 - p, 3);
         el.textContent = Math.round(target * eased).toLocaleString("en-US") + suffix;
         if (p < 1) requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
     }
-
-    // reveal on scroll
-    var items = document.querySelectorAll(".reveal");
-    if (reduce || !("IntersectionObserver" in window)) {
-      items.forEach(function (el) { el.classList.add("in"); });
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          e.target.classList.add("in");
-          e.target.querySelectorAll("[data-count]").forEach(countUp);
-          io.unobserve(e.target);
-        });
-      }, { threshold: 0.18 });
-      items.forEach(function (el) { io.observe(el); });
-    }
-
-    // drifting parchment motes in the hero
-    if (!reduce) {
-      var motes = document.getElementById("motes");
-      for (var i = 0; i < 26; i++) {
-        var s = document.createElement("span");
-        var size = 3 + Math.random() * 5;
-        s.style.left = Math.random() * 100 + "%";
-        s.style.width = s.style.height = size + "px";
-        s.style.animationDuration = 12 + Math.random() * 16 + "s";
-        s.style.animationDelay = -Math.random() * 20 + "s";
-        motes.appendChild(s);
-      }
-    }
+    var strip = document.querySelector(".ledger-card");
+    new IntersectionObserver(function (entries, io) {
+      if (!entries[0].isIntersecting) return;
+      strip.querySelectorAll("[data-count]").forEach(countUp);
+      io.disconnect();
+    }, { threshold: 0.4 }).observe(strip);
   })();
 </script>
 </body>

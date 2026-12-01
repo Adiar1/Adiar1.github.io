@@ -1,0 +1,72 @@
+/* Shared look for every Clan Info page: colors from the logo (the bot's embed
+   indigo, the scroll's parchment and olive outline), Lilita One for headings,
+   Nunito for text. */
+:root {
+  --indigo: #1E133E;
+  --indigo-deep: #120A27;
+  --indigo-raised: #2A1D52;
+  --parchment: #F0EECC;
+  --parchment-light: #FCFBE5;
+  --olive: #B7B48B;
+  --olive-dark: #8C895F;
+  --text: #F4F1DE;
+  --muted: #B9B2D3;
+  --line: rgba(240, 238, 204, .14);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --max: 1160px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--indigo-deep);
+  color: var(--text);
+  font: 17px/1.6 "Nunito", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--parchment); }
+:focus-visible { outline: 3px solid var(--olive); outline-offset: 3px; border-radius: 6px; }
+code {
+  font-family: var(--mono);
+  font-size: .86em;
+  background: var(--indigo-raised);
+  color: var(--parchment);
+  padding: .1em .35em;
+  border-radius: 5px;
+}
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.display { font-family: "Lilita One", "Nunito", sans-serif; font-weight: 400; letter-spacing: .005em; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* nav */
+nav.top { position: fixed; inset: 0 0 auto; z-index: 20; transition: background .2s, border-color .2s; border-bottom: 1px solid transparent; }
+nav.top.scrolled, nav.top.solid { background: rgba(18, 10, 39, .92); backdrop-filter: blur(10px); border-bottom-color: var(--line); }
+nav.top .wrap { display: flex; align-items: center; gap: 30px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-size: 1.45rem; }
+.brand img { width: 38px; height: 38px; }
+nav.top ul { display: flex; gap: 24px; list-style: none; margin: 0 0 0 auto; padding: 0; }
+nav.top ul a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: .95rem; }
+nav.top ul a:hover, nav.top ul a[aria-current] { color: var(--text); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 22px; border-radius: 12px; font-weight: 800; font-size: 1rem; text-decoration: none; transition: transform .12s ease, box-shadow .12s ease; }
+.btn-scroll { background: var(--parchment); color: var(--indigo); box-shadow: 0 4px 0 var(--olive-dark); }
+.btn-scroll:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--olive-dark); }
+.btn-scroll:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--olive-dark); }
+.btn-line { color: var(--text); border: 2px solid var(--line); }
+.btn-line:hover { border-color: var(--olive); }
+.btn-sm { padding: 8px 15px; font-size: .92rem; border-radius: 10px; }
+
+/* footer */
+footer { border-top: 1px solid var(--line); padding: 34px 0 48px; color: var(--muted); font-size: .92rem; }
+footer .wrap { display: grid; gap: 12px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 22px; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--text); }
+footer p { margin: 0; }
+
+@media (max-width: 920px) {
+  nav.top ul { display: none; }
+  nav.top .wrap { justify-content: space-between; }
+}
