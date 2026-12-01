@@ -102,20 +102,20 @@ code { font-family: var(--mono); font-size: .88em; font-weight: 600; white-space
 }
 
 .roll { position: relative; z-index: 2; height: var(--roll); --h: var(--roll); pointer-events: none; }
+/* Each roll is the logo's own drawing: its rolled end, a one-pixel slice of
+   its tube repeated to any length, and its rounded far end. */
 .tube {
-  position: absolute; left: 0; right: 0; bottom: 0; height: var(--h);
-  border: 3px solid var(--outline); border-left: 0; border-radius: 0 20px 20px 0 / 0 50% 50% 0;
-  background: linear-gradient(180deg, var(--paper-hi) 0%, #FBFAE2 34%, var(--paper) 62%, var(--paper-shade) 90%, #D8D5AB 100%);
+  position: absolute; left: calc(var(--h) * -.3); right: 0; bottom: -3px; height: calc(var(--h) + 6px);
+  padding: 0 calc((var(--h) + 6px) * .96) 0 calc((var(--h) + 6px) * 1.89);
+  background:
+    url("roll-left.webp") left top / auto 100% no-repeat border-box,
+    url("roll-right.webp") right top / auto 100% no-repeat border-box,
+    url("roll-mid.webp") left top / 4px 100% repeat-x content-box;
 }
-.curl { position: absolute; left: calc(var(--h) * -.3); top: -3px; width: calc(var(--h) * .6); height: calc(100% + 6px); overflow: visible; }
-.curl * { vector-effect: non-scaling-stroke; }
-.curl .rim { fill: var(--paper); stroke: var(--outline); stroke-width: 3px; }
-.curl .face { fill: var(--curl-face); }
-.curl .line { fill: none; stroke: var(--curl-line); stroke-width: 2.5px; stroke-linecap: round; stroke-linejoin: round; }
 
 /* the paper darkens a touch where it curves into a roll */
-.roll-top .tube::after { content: ""; position: absolute; left: calc(var(--over) + 3px); right: calc(var(--over) + 3px); height: 16px; }
-.roll-top .tube::after { top: calc(100% + 3px); background: linear-gradient(180deg, rgba(128, 124, 78, .26), rgba(128, 124, 78, 0)); }
+.roll-top .tube::after { content: ""; position: absolute; left: calc(var(--over) + 3px + var(--h) * .3); right: calc(var(--over) + 3px); height: 16px; }
+.roll-top .tube::after { top: calc(100% - 3px); background: linear-gradient(180deg, rgba(128, 124, 78, .26), rgba(128, 124, 78, 0)); }
 
 .roll-top { margin-bottom: calc(var(--roll) / -2); }
 .roll-bottom {
