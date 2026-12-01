@@ -43,6 +43,7 @@
   <ul>
     <li><strong>Account links.</strong> When you (or a clan leader) link a Clash Royale account with <code>/link</code> or the Link button, the bot stores your Discord user ID with the player tags you linked, and a DeckAI ID if you add one.</li>
     <li><strong>Server settings.</strong> What leaders set up in a server: the server's ID, chosen role and channel IDs, clan tags and nicknames, the clan family, reminder times, recruiting settings, rank requirements and onboarding settings. Recruiting managers are stored by Discord user ID.</li>
+    <li><strong>Time off.</strong> When a leader marks a player as away with <code>/timeoff</code>: the server's ID, the player tag, the first and last day away, an optional reason, and the Discord user ID of the leader who set it.</li>
     <li><strong>War records.</strong> For clans a server tracks, the bot records each player's in-game name, player tag, war fame and decks used per war day. This comes from the public Clash Royale API.</li>
     <li><strong>Premium.</strong> For servers with a subscription: the server ID, the Stripe customer and subscription IDs, the subscription's status and renewal date, and the Discord user ID of whoever started the subscription. Card and bank details go straight to Stripe; the bot never sees or stores them.</li>
   </ul>
@@ -65,6 +66,7 @@
   <ul>
     <li>Account links stay until you remove them.</li>
     <li>Server settings stay until leaders change or remove them, or until a deletion request.</li>
+    <li>Time off is deleted about 120 days after it ends.</li>
     <li>War records are kept so leaders can review past wars.</li>
     <li>Premium records are kept for as long as needed for billing and accounting.</li>
     <li>Nightly backups of the database are kept for 14 days, and a copy is sent privately to the developer so data survives a server failure.</li>
