@@ -7,4 +7,4 @@ served by GitHub Pages:
 - `Clan-Info/terms.html`: Terms of Service
 - `Clan-Info/privacy.html`: Privacy Policy
 
-The root `index.html` redirects to the guide.
+- `index.html`: the landing page, <https://adiar1.github.io/>

@@ -2,11 +2,382 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Clan Info</title>
-<meta http-equiv="refresh" content="0; url=Clan-Info/">
-<link rel="canonical" href="https://adiar1.github.io/Clan-Info/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clan Info · The Discord bot for Clash Royale clan families</title>
+<meta name="description" content="War tracking, promotion calls, war-day reminders, recruiting and automatic roles for Clash Royale clans and clan families, right inside Discord.">
+<meta property="og:title" content="Clan Info · The Discord bot for Clash Royale clan families">
+<meta property="og:description" content="War tracking, promotion calls, reminders, recruiting and automatic roles for Clash Royale clans, right inside Discord.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adiar1.github.io/">
+<link rel="canonical" href="https://adiar1.github.io/">
+<style>
+  :root {
+    --bg: #100C1C;
+    --bg-2: #161126;
+    --surface: #1C1631;
+    --surface-2: #241C3D;
+    --line: #2E2550;
+    --ink: #EEEAF8;
+    --muted: #A9A1C2;
+    --accent: #8C6CF2;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #B9A5FA;
+    --gold: #F2C55C;
+    --green: #57D18A;
+    --discord: #313338;
+    --discord-2: #2B2D31;
+    --radius: 14px;
+    --max: 1120px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #FBFAFE;
+      --bg-2: #F3F0FB;
+      --surface: #FFFFFF;
+      --surface-2: #F1EDFB;
+      --line: #E3DDF3;
+      --ink: #1C1630;
+      --muted: #5D5675;
+      --accent: #5B34C4;
+      --accent-soft: #5B34C4;
+      --gold: #B07D00;
+      --green: #1B8A4C;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-soft); }
+  :focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* Nav */
+  nav.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav.top .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+  .brand svg { flex: none; }
+  nav.top ul { display: flex; gap: 22px; list-style: none; margin: 0 0 0 auto; padding: 0; }
+  nav.top ul a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+  nav.top ul a:hover { color: var(--ink); }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid transparent; transition: transform .12s ease, background .12s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, white); }
+  .btn-ghost { color: var(--ink); border-color: var(--line); background: var(--surface); }
+  .btn-sm { padding: 8px 14px; font-size: .92rem; }
+
+  /* Hero */
+  header.hero { padding: 84px 0 72px; background: radial-gradient(900px 420px at 15% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%), var(--bg); }
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); padding: 5px 12px; border-radius: 999px; margin-bottom: 22px; }
+  h1 { font-size: clamp(2.3rem, 4.6vw, 3.5rem); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 20px; font-weight: 750; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--accent-soft); }
+  .lede { font-size: 1.18rem; color: var(--muted); max-width: 34em; margin: 0 0 32px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .fine { color: var(--muted); font-size: .9rem; margin-top: 16px; }
+
+  /* Discord-style example */
+  .discord { margin: 0; background: var(--discord); color: #DBDEE1; border-radius: var(--radius); padding: 18px 18px 20px; font-size: .93rem; line-height: 1.45; box-shadow: 0 30px 80px -30px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.04); }
+  .discord .label { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #949BA4; margin-bottom: 12px; }
+  .msg { display: grid; grid-template-columns: 40px 1fr; gap: 12px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(140deg, #6E4AE0, #2A1A66); display: grid; place-items: center; }
+  .who { font-weight: 600; color: #F2F3F5; }
+  .tag { font-size: .66rem; font-weight: 700; background: #5865F2; color: #fff; border-radius: 4px; padding: 1px 5px; margin-left: 6px; vertical-align: 2px; }
+  .used { color: #949BA4; font-size: .82rem; margin: 2px 0 8px; }
+  .used b { color: #C9CDFB; font-weight: 500; }
+  .embed { background: var(--discord-2); border-left: 4px solid #6E4AE0; border-radius: 4px; padding: 12px 14px; }
+  .embed h4 { margin: 0 0 8px; color: #F2F3F5; font-size: .95rem; }
+  .embed p { margin: 0 0 8px; }
+  .embed .row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid #3A3C42; }
+  .embed .row:first-of-type { border-top: 0; }
+  .embed .why { color: #B5BAC1; font-size: .84rem; }
+  .ok { color: #57D18A; }
+  .chip { display: inline-block; background: #3A3C42; color: #DBDEE1; border-radius: 4px; padding: 0 6px; font-size: .8rem; margin-left: 4px; }
+
+  /* Sections */
+  section { padding: 88px 0; scroll-margin-top: 64px; }
+  section.alt { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .kicker { color: var(--accent-soft); font-weight: 650; font-size: .88rem; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; }
+  h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.15; letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; }
+  .intro { color: var(--muted); max-width: 40em; margin: 0 0 44px; font-size: 1.08rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .card .icon { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent-soft); margin-bottom: 16px; }
+  .card h3 { margin: 0 0 8px; font-size: 1.12rem; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: .98rem; }
+  .card code, .faq code, .plan code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .86em; background: var(--surface-2); color: var(--ink); padding: .08em .35em; border-radius: 4px; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .steps li { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px 24px; }
+  .steps li::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; margin-bottom: 14px; }
+  .steps h3 { margin: 0 0 6px; font-size: 1.08rem; }
+  .steps p { margin: 0; color: var(--muted); font-size: .98rem; }
+
+  /* Pricing */
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; }
+  .plan { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; display: flex; flex-direction: column; }
+  .plan.featured { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 24px 60px -30px color-mix(in srgb, var(--accent) 60%, transparent); }
+  .plan h3 { margin: 0; font-size: 1.2rem; }
+  .price { font-size: 2.6rem; font-weight: 750; letter-spacing: -.03em; margin: 10px 0 2px; }
+  .price small { font-size: 1rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .plan .for { color: var(--muted); margin: 0 0 20px; font-size: .95rem; }
+  .plan ul { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 10px; }
+  .plan li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: .98rem; }
+  .plan li svg { margin-top: 4px; color: var(--green); }
+  .plan .btn { margin-top: auto; justify-content: center; }
+
+  /* FAQ */
+  .faq { max-width: 820px; display: grid; gap: 12px; }
+  .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px 20px; }
+  .faq summary { cursor: pointer; font-weight: 600; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 1.3rem; line-height: 1; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { margin: 0 0 16px; color: var(--muted); }
+
+  /* Final CTA */
+  .final { text-align: center; }
+  .final .intro { margin-left: auto; margin-right: auto; }
+  .final .cta { justify-content: center; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--muted); font-size: .9rem; }
+  footer .wrap { display: grid; gap: 14px; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 20px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--ink); }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .grid, .steps { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    nav.top ul { display: none; }
+    nav.top .wrap { justify-content: space-between; }
+    header.hero { padding: 52px 0 56px; }
+    section { padding: 64px 0; }
+    .grid, .steps, .plans { grid-template-columns: 1fr; }
+    .btn { width: 100%; justify-content: center; }
+    nav.top .btn { width: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+    .btn:hover { transform: none; }
+  }
+</style>
 </head>
 <body>
-<p><a href="Clan-Info/">Clan Info command guide</a></p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="check" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 10.5l4 4 8-9"/></symbol>
+  <symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.2 13.6.2 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.1-.9-9.6-3.5-13.6zM8 15.3c-1.2 0-2.1-1.1-2.1-2.4S6.8 10.5 8 10.5s2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm8 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3z"/><path fill="#fff" opacity=".9" d="M12 7.2l1.5 3 3.3.5-2.4 2.3.6 3.3L12 14.8l-3 1.5.6-3.3-2.4-2.3 3.3-.5z"/></symbol>
+</svg>
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="./"><svg width="28" height="28" style="color:var(--accent)"><use href="#shield"/></svg>Clan Info</a>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#setup">Setup</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="Clan-Info/">Command guide</a></li>
+    </ul>
+    <a class="btn btn-primary btn-sm" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286">Add to Discord</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Used by 13 of the top 100 clans in the USA</span>
+      <h1>Run your whole clan family <em>from Discord.</em></h1>
+      <p class="lede">War tracking, promotion calls, war-day reminders, recruiting and automatic roles for Clash Royale clans. Set up once, and the bot keeps up for you.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286"><svg width="22" height="22"><use href="#discord"/></svg>Add to Discord</a>
+        <a class="btn btn-ghost" href="Clan-Info/">Read the command guide</a>
+      </div>
+      <p class="fine">Free to add. Premium is $4.99 a month per server.</p>
+    </div>
+
+    <figure class="discord" aria-label="Example of the bot's /whotopromote reply in Discord">
+      <div class="label">Example</div>
+      <div class="msg">
+        <div class="avatar" aria-hidden="true"><svg width="22" height="22" style="color:#fff"><use href="#shield"/></svg></div>
+        <div>
+          <div class="who">Clan Info<span class="tag">APP</span></div>
+          <div class="used">Leader used <b>/whotopromote</b></div>
+          <div class="embed">
+            <h4>Ready for promotion · Night Owls</h4>
+            <p class="why">Judged on your rank rules over the last 4 wars, across the family.</p>
+            <div class="row"><span><b>Ace</b> <span class="chip">Member → Elder</span></span><span class="ok">✓ ready</span></div>
+            <div class="why">100% of decks used · top 10% by fame (2,850 a week)</div>
+            <div class="row"><span><b>Mirelle</b> <span class="chip">Member → Elder</span></span><span class="ok">✓ ready</span></div>
+            <div class="why">100% of decks used · weekly minimum met every war</div>
+            <div class="row"><span><b>Kotaro</b> <span class="chip">Elder → Co-Leader</span></span><span class="ok">✓ ready</span></div>
+            <div class="why">6 weeks in the family · 3,100 fame a week</div>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section id="features">
+    <div class="wrap">
+      <p class="kicker">Features</p>
+      <h2>Everything leaders track by hand, done for you</h2>
+      <p class="intro">Built for single clans and for families of feeder clans, where players move between clans and records need to follow them.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h3>War tracking</h3>
+          <p>Live and past war tables, fame for every war day, a weekly war report and preview, and a list of who missed attacks after each day.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+          <h3>Promote, demote, kick</h3>
+          <p>Set what each rank takes, like 100% deck usage or a weekly fame minimum. <code>/whotopromote</code> and friends tell you exactly who's earned what, and why.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
+          <h3>Automatic roles</h3>
+          <p>New members press one button and enter their tag. They get their clan role, rank role and in-game name, and stay in sync as they get promoted or move clans.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></div>
+          <h3>War-day reminders</h3>
+          <p>At the times you choose, the bot pings only the members who still have decks left, and says how many each has.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M22 11h-6"/></svg></div>
+          <h3>Recruiting</h3>
+          <p>A live "recruits needed" count for every clan in the family, with a one-tap prompt to the right leader whenever someone leaves.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Leaders stay in charge</h3>
+          <p>Three access levels: everyone, each clan's leadership, and family leaders. Clan leaders run their own clan's commands without touching anyone else's.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup" class="alt">
+    <div class="wrap">
+      <p class="kicker">Setup</p>
+      <h2>Running in about two minutes</h2>
+      <p class="intro">No dashboards or websites to sign up for. Everything happens in Discord.</p>
+      <ol class="steps">
+        <li><h3>Add the bot</h3><p>Pick your server. The bot asks only for the permissions its features use, never Administrator.</p></li>
+        <li><h3>Run <code>/setup</code></h3><p>A checklist walks you through your clans, your leaders, the roles to hand out, and the Link button.</p></li>
+        <li><h3>Members link up</h3><p>They press the button and enter their tag. Their roles, nickname and stats take care of themselves from there.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <p class="kicker">Pricing</p>
+      <h2>Free to start. Premium when you're ready.</h2>
+      <p class="intro">One Premium subscription unlocks everything for everyone in that server. Cancel any time with <code>/subscription</code>.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0</div>
+          <p class="for">For looking things up</p>
+          <ul>
+            <li><svg width="16" height="16"><use href="#check"/></svg><span>Player and clan stats, members list</span></li>
+            <li><svg width="16" height="16"><use href="#check"/></svg><span>Current and last war tables</span></li>
+            <li><svg width="16" height="16"><use href="#check"/></svg><span>Account linking, nickname sync, player search</span></li>
+            <li><svg width="16" height="16"><use href="#check"/></svg><span>Clan family, <code>/setup</code> and access levels</span></li>
+            <li><svg width="16" height="16"><use href="#check"/></svg><span>Tournament rankings and DeckAI war scouting</span></li>
+          </ul>
+          <a class="btn btn-ghost" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286">Add for free</a>
+        </div>
+        <div class="plan featured">
+          <h3>Premium</h3>
+          <div class="price">$4.99 <small>/ month per server</small></div>
+          <p class="for">For running the clan</p>
+          <ul>
+            <li><svg width="16" height="16"><use href="#check"/></svg><span>Everything in Free</span></li>
+            <li><svg width="16" height="16"><use href="#check"/></svg><span>Fame for every war day, missed-attack reports, weekly war reports</span></li>
+            <li><svg width="16" height="16"><use href="#check"/></svg><span>Rank rules with <code>/whotopromote</code>, <code>/whotodemote</code>, <code>/whotokick</code></span></li>
+            <li><svg width="16" height="16"><use href="#check"/></svg><span>Link button with automatic roles and hourly sync</span></li>
+            <li><svg width="16" height="16"><use href="#check"/></svg><span>War-day reminders and recruiting tracker</span></li>
+            <li><svg width="16" height="16"><use href="#check"/></svg><span>Older wars, fame graphs and CSV downloads</span></li>
+          </ul>
+          <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286">Add, then run /subscription</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <p class="kicker">Questions</p>
+      <h2>Good to know</h2>
+      <div class="faq">
+        <details>
+          <summary>Does it work for one clan, or only families?</summary>
+          <p>Both. A single clan works out of the box. Families of feeder clans get extra: player records follow people when they move between your clans, and each clan can have its own leaders and roles.</p>
+        </details>
+        <details>
+          <summary>Who can change the settings?</summary>
+          <p>The server owner, anyone with Manage Server, and the family-leader roles you pick. Clan leaders can only change their own clan's settings. Anyone can run <code>/permissions</code> to see who can do what.</p>
+        </details>
+        <details>
+          <summary>Will it mess with my existing roles?</summary>
+          <p>No. It only adds or removes the clan and rank roles you choose in <code>/setup</code>, and only if you turn onboarding on.</p>
+        </details>
+        <details>
+          <summary>Does it read our messages?</summary>
+          <p>No. It only sees the commands and buttons people use with it. The <a href="Clan-Info/privacy.html">privacy policy</a> lists everything it stores and how to have it deleted.</p>
+        </details>
+        <details>
+          <summary>How do I pay for or cancel Premium?</summary>
+          <p>Someone with Manage Server runs <code>/subscription</code> in your server. Payments go through Stripe, and you can cancel there any time. Premium stays on until the end of the month you paid for.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Spend war week playing, not counting.</h2>
+      <p class="intro">Add Clan Info and run <code>/setup</code>. Your first war report is a command away.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1260102504377483286"><svg width="22" height="22"><use href="#discord"/></svg>Add to Discord</a>
+        <a class="btn btn-ghost" href="Clan-Info/">Command guide</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="Clan-Info/">Command guide</a>
+      <a href="Clan-Info/terms.html">Terms of Service</a>
+      <a href="Clan-Info/privacy.html">Privacy Policy</a>
+      <span>Support: message <strong>@adiar.</strong> on Discord</span>
+    </div>
+    <p>Clan Info is not affiliated with, endorsed, sponsored, or specifically approved by Supercell, and Supercell is not responsible for it. See Supercell's <a href="https://supercell.com/en/fan-content-policy/">Fan Content Policy</a>.</p>
+  </div>
+</footer>
+
 </body>
 </html>
