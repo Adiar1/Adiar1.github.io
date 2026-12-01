@@ -261,7 +261,7 @@
         </table>
         <ul class="notes">
           <li>Clash Royale only reports a weekly running total, so the bot records it through every war day, saving every minute in the last 15 minutes before the 10:00 UTC reset. Days from before recording started can't be recovered.</li>
-          <li>Recording is automatic for any clan with a nickname, reminder, or recruiting setup in a Premium server. Running /dailywar on any other clan starts recording it.</li>
+          <li>Recording is automatic for any clan in your <a href="#family"><code>/family</code></a>, or with a nickname, reminder, or recruiting setup, in a Premium server. Running /dailywar on any other clan starts recording it.</li>
           <li>Once a war ends, its last day is corrected using the exact final totals.</li>
           <li>Download CSV gives fame and decks used for each day, with tags and Discord IDs.</li>
         </ul>
@@ -302,8 +302,8 @@
       </article>
 
       <div class="callout">
-        <p><strong>How recommendations work.</strong> The two commands below rank members by <strong>participation</strong>: war decks used out of decks <em>available</em> over their last 3 finished wars, then <strong>fame per deck</strong> as a tiebreaker. Available means 4 per war day the player was actually in the family, so someone who joined on day 3 had 8, not 16, and days after a clan crossed the finish line don't count (one member playing on alone doesn't change that). The clans listed with <a href="#family"><code>/family</code></a> count as the family, so moving between family clans or helping one out keeps a player's record. Without a family, each clan is judged on its own history. Each member comes with plain-language reasons: decks used, fame per deck, a 📉/📈 trend, war days skipped entirely, and who they helped. Members without a full week yet are listed separately as too new to judge. Tap <strong>How this works</strong> on the result, or pick a member for their fame graph.</p>
-        <p><strong>Rank requirements.</strong> Once a leader sets them with <a href="#rankrules"><code>/rankrules</code></a>, the three commands below stop ranking by activity and instead list exactly the members whose in-game rank doesn't match what they've earned: below the Member bar (kick), earned a higher rank (promote), or holding a rank they no longer meet (demote).</p>
+        <p><strong>How recommendations work.</strong> Until a leader sets rank requirements, <a href="#whotokick"><code>/whotokick</code></a> and <a href="#whotopromote"><code>/whotopromote</code></a> rank members by <strong>participation</strong>: war decks used out of decks <em>available</em> over their last 3 finished wars, then <strong>fame per deck</strong> as a tiebreaker. Available means 4 per war day the player was actually in the family, so someone who joined on day 3 had 8, not 16, and days after a clan crossed the finish line don't count (one member playing on alone doesn't change that). The clans listed with <a href="#family"><code>/family</code></a> count as the family, so moving between family clans or helping one out keeps a player's record. Without a family, each clan is judged on its own history. Each member comes with plain-language reasons: decks used, fame per deck, a 📉/📈 trend, war days skipped entirely, and who they helped. Members without a full week yet are listed separately as too new to judge. Tap <strong>How this works</strong> on the result, or pick a member for their fame graph.</p>
+        <p><strong>Rank requirements.</strong> Once a leader sets them with <a href="#rankrules"><code>/rankrules</code></a>, all three commands below list exactly the members whose in-game rank doesn't match what they've earned: below the Member bar (kick), earned a higher rank (promote), or holding a rank they no longer meet (demote).</p>
       </div>
 
       <article class="cmd" id="whotokick" data-search="whotokick kick remove recommendations worst inactive">
@@ -409,7 +409,7 @@
 
     <section id="server" data-commands>
       <h2>Server setup</h2>
-      <p class="sec-intro">One-time configuration for your Discord server. Just added the bot? Run <code>/setup</code> and work through it top to bottom. Its last step, <a href="#onboarding">Onboarding</a>, links new members and keeps everyone's roles matching the game.</p>
+      <p class="sec-intro">One-time configuration for your Discord server. Just added the bot? Run <code>/setup</code> and work through it top to bottom. Step 6, <a href="#onboarding">Onboarding</a>, links new members and keeps everyone's roles matching the game.</p>
 
       <article class="cmd" id="setup" data-search="setup start getting started configure new server leaders roles permissions family dashboard">
         <h3 class="sig"><span class="slash">/</span>setup<span class="badges"><span class="badge">family leaders</span> <span class="badge">per-server</span> <span class="badge">interactive</span></span></h3>
